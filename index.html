@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Yield Industrial — Trainee Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --hyi-red: #D62828;
+  --hyi-orange: #F77F00;
+  --hyi-yellow: #FCBF49;
+  --hyi-dark: #0D0D0D;
+  --hyi-darker: #080808;
+  --hyi-mid: #1A1A1A;
+  --hyi-panel: #111111;
+  --hyi-border: #2a2a2a;
+  --hyi-text: #E8E0D0;
+  --hyi-muted: #888880;
+  --hyi-accent: #F77F00;
+  --hyi-green: #4CAF50;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--hyi-darker);
+  color: var(--hyi-text);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.topbar {
+  background: var(--hyi-red);
+  padding: 6px 0;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.topbar a { color: white; text-decoration: none; }
+header {
+  background: var(--hyi-dark);
+  border-bottom: 3px solid var(--hyi-red);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  position: sticky; top: 0; z-index: 100;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--hyi-orange), var(--hyi-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.logo span {
+  color: white;
+  -webkit-text-fill-color: white;
+}
+
+/* NAV */
+nav { display: flex; gap: 4px; }
+nav button {
+  background: none;
+  border: none;
+  color: var(--hyi-muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.15s;
+  border-bottom: 2px solid transparent;
+}
+nav button:hover, nav button.active {
+  color: var(--hyi-yellow);
+  border-bottom-color: var(--hyi-orange);
+  background: rgba(247,127,0,0.08);
+}
+
+/* SEARCH */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--hyi-mid);
+  border: 1px solid var(--hyi-border);
+  border-radius: 6px;
+  padding: 0 12px;
+}
+.search-bar input {
+  background: none;
+  border: none;
+  color: var(--hyi-text);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  padding: 8px 0;
+  width: 200px;
+  outline: none;
+}
+.search-bar input::placeholder { color: var(--hyi-muted); }
+.search-icon { color: var(--hyi-muted); font-size: 16px; }
+
+/* MAIN */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* SECTIONS */
+.section { display: none; }
+.section.active { display: block; }
+
+/* HERO DASHBOARD */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--hyi-panel);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--hyi-red), var(--hyi-orange));
+}
+.stat-card .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--hyi-yellow);
+  line-height: 1;
+}
+.stat-card .label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--hyi-muted);
+  margin-top: 4px;
+}
+
+/* QUICK LAUNCH */
+.quick-launch {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.launch-btn {
+  background: var(--hyi-mid);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  padding: 20px 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  color: var(--hyi-text);
+  font-family: 'Barlow', sans-serif;
+}
+.launch-btn:hover {
+  border-color: var(--hyi-orange);
+  background: rgba(247,127,0,0.08);
+  transform: translateY(-2px);
+}
+.launch-btn .icon { font-size: 28px; margin-bottom: 8px; }
+.launch-btn .name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--hyi-yellow);
+}
+
+/* SECTION HEADERS */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--hyi-border);
+}
+.section-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--hyi-orange), var(--hyi-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-header .badge {
+  background: var(--hyi-red);
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+/* CATEGORY FILTERS */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.filter-btn {
+  background: var(--hyi-mid);
+  border: 1px solid var(--hyi-border);
+  color: var(--hyi-muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--hyi-red);
+  border-color: var(--hyi-red);
+  color: white;
+}
+
+/* PRODUCT GRID */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.product-card {
+  background: var(--hyi-panel);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.product-card:hover {
+  border-color: var(--hyi-orange);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(247,127,0,0.15);
+}
+.product-card .cat-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--hyi-orange);
+  margin-bottom: 8px;
+}
+.product-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.product-card .sku-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  color: var(--hyi-yellow);
+  text-decoration: none;
+  letter-spacing: 1px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 8px;
+  background: rgba(252,191,73,0.08);
+  border: 1px solid rgba(252,191,73,0.2);
+  border-radius: 3px;
+  transition: all 0.15s;
+}
+.product-card .sku-link:hover {
+  background: rgba(252,191,73,0.2);
+  border-color: var(--hyi-yellow);
+}
+.product-card .desc {
+  font-size: 13px;
+  color: var(--hyi-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.product-card .price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--hyi-border);
+}
+.product-card .price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--hyi-green);
+}
+.product-card .price-label {
+  font-size: 12px;
+  color: var(--hyi-muted);
+}
+.product-card .box-price {
+  font-size: 12px;
+  color: var(--hyi-muted);
+  text-align: right;
+}
+.product-card .box-price strong {
+  color: var(--hyi-yellow);
+  font-size: 14px;
+}
+.product-card .specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.spec-tag {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--hyi-border);
+  font-size: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.5px;
+  color: var(--hyi-muted);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+/* FREE GIFT BADGE */
+.gift-badge {
+  background: linear-gradient(135deg, #D62828, #8B0000);
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* PITCHES */
+.pitch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 20px;
+}
+.pitch-card {
+  background: var(--hyi-panel);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.pitch-header {
+  background: linear-gradient(135deg, var(--hyi-dark), var(--hyi-mid));
+  border-bottom: 2px solid var(--hyi-red);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pitch-header .pitch-icon { font-size: 22px; }
+.pitch-header h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  color: var(--hyi-yellow);
+}
+.pitch-body { padding: 20px; }
+.pitch-step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hyi-border);
+}
+.pitch-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.step-num {
+  background: var(--hyi-red);
+  color: white;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-content {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--hyi-text);
+}
+.step-content strong { color: var(--hyi-yellow); }
+.pitch-quote {
+  background: rgba(247,127,0,0.08);
+  border-left: 3px solid var(--hyi-orange);
+  padding: 12px 16px;
+  margin: 10px 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--hyi-text);
+  border-radius: 0 4px 4px 0;
+  line-height: 1.7;
+}
+.pitch-price-callout {
+  background: rgba(76,175,80,0.08);
+  border: 1px solid rgba(76,175,80,0.3);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pitch-price-callout .big-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--hyi-green);
+  line-height: 1;
+}
+.pitch-price-callout .price-details {
+  font-size: 13px;
+  color: var(--hyi-muted);
+  line-height: 1.6;
+}
+.carbide-pitch {
+  background: linear-gradient(135deg, rgba(214,40,40,0.08), rgba(247,127,0,0.05));
+  border: 2px solid var(--hyi-red);
+}
+
+/* OBJECTIONS */
+.objection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+.objection-card {
+  background: var(--hyi-panel);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.obj-trigger {
+  background: rgba(214,40,40,0.12);
+  border-bottom: 1px solid rgba(214,40,40,0.3);
+  padding: 14px 18px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hyi-red);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.obj-response {
+  padding: 16px 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--hyi-text);
+}
+.obj-response .bullet {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+.obj-response .bullet::before {
+  content: '▶';
+  color: var(--hyi-orange);
+  font-size: 10px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* RESOURCES / TRADES */
+.trade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.trade-card {
+  background: var(--hyi-panel);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  padding: 18px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.trade-card:hover {
+  border-color: var(--hyi-orange);
+  background: rgba(247,127,0,0.06);
+}
+.trade-card .t-icon { font-size: 28px; margin-bottom: 8px; }
+.trade-card .t-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--hyi-yellow);
+  margin-bottom: 6px;
+}
+.trade-card .t-items {
+  font-size: 11px;
+  color: var(--hyi-muted);
+  line-height: 1.6;
+}
+
+/* POLICY SECTION */
+.policy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.policy-card {
+  background: var(--hyi-panel);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  padding: 20px;
+}
+.policy-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--hyi-yellow);
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hyi-border);
+}
+.policy-card p, .policy-card li {
+  font-size: 14px;
+  color: var(--hyi-text);
+  line-height: 1.8;
+  margin-bottom: 6px;
+}
+.policy-card ul { list-style: none; }
+.policy-card ul li::before {
+  content: '→ ';
+  color: var(--hyi-orange);
+}
+.policy-card .highlight {
+  background: rgba(247,127,0,0.08);
+  border: 1px solid rgba(247,127,0,0.2);
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+/* COMMISSION TABLE */
+.comm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.comm-table th {
+  background: var(--hyi-mid);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--hyi-muted);
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--hyi-border);
+}
+.comm-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--hyi-text);
+}
+.comm-table td:last-child { 
+  color: var(--hyi-green);
+  font-weight: 700;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+}
+.comm-table tr:last-child td { border-bottom: none; }
+
+/* CLOSER SYSTEM */
+.closer-model {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.closer-step {
+  background: var(--hyi-panel);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+  position: relative;
+}
+.closer-step .step-icon { font-size: 22px; margin-bottom: 6px; }
+.closer-step .step-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--hyi-yellow);
+  margin-bottom: 4px;
+}
+.closer-step .step-desc {
+  font-size: 11px;
+  color: var(--hyi-muted);
+}
+.closer-step .step-num-badge {
+  position: absolute;
+  top: -8px; left: -8px;
+  background: var(--hyi-red);
+  color: white;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SEARCH RESULTS */
+.search-results {
+  display: none;
+  position: fixed;
+  top: 73px; right: 24px;
+  width: 360px;
+  background: var(--hyi-panel);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  padding: 16px;
+  z-index: 200;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.search-results.show { display: block; }
+.sr-item {
+  padding: 10px;
+  border-bottom: 1px solid var(--hyi-border);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+.sr-item:hover { background: rgba(255,255,255,0.04); }
+.sr-item:last-child { border-bottom: none; }
+.sr-name { font-size: 14px; font-weight: 600; color: var(--hyi-text); }
+.sr-sku { font-size: 11px; color: var(--hyi-yellow); font-family: 'Barlow Condensed', sans-serif; }
+.sr-price { font-size: 13px; color: var(--hyi-green); }
+
+/* CLOSING CHECKLIST */
+.checklist {
+  background: var(--hyi-panel);
+  border: 1px solid var(--hyi-border);
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 600px;
+}
+.checklist h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--hyi-yellow);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.check-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hyi-border);
+  cursor: pointer;
+}
+.check-item:last-child { border-bottom: none; }
+.check-box {
+  width: 22px; height: 22px;
+  border: 2px solid var(--hyi-border);
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.check-item.checked .check-box {
+  background: var(--hyi-green);
+  border-color: var(--hyi-green);
+}
+.check-item.checked .check-box::after { content: '✓'; color: white; font-size: 12px; font-weight: 700; }
+.check-item .check-text { font-size: 14px; line-height: 1.6; }
+.check-item.checked .check-text { text-decoration: line-through; color: var(--hyi-muted); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; }
+  .quick-launch { grid-template-columns: 2fr 2fr; }
+  .product-grid { grid-template-columns: 1fr; }
+  .closer-model { grid-template-columns: 2fr 2fr; }
+  .policy-grid { grid-template-columns: 1fr; }
+  nav button { font-size: 11px; padding: 6px 10px; }
+  .logo { font-size: 24px; }
+  .search-bar input { width: 120px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  📞 Office: (888) 303-0711 &nbsp;|&nbsp; 
+  <a href="https://callfortools.com" target="_blank">callfortools.com</a> &nbsp;|&nbsp; 
+  Questions: jay@toolsforthetrades.com
+</div>
+
+<header>
+  <div class="logo">HIGH YIELD <span style="-webkit-text-fill-color:white;color:white;">INDUSTRIAL</span></div>
+  <nav>
+    <button class="active" onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('products')">Products</button>
+    <button onclick="showSection('pitches')">Pitches</button>
+    <button onclick="showSection('objections')">Objections</button>
+    <button onclick="showSection('trades')">Trades</button>
+    <button onclick="showSection('closer')">Closer System</button>
+    <button onclick="showSection('policies')">Policies</button>
+  </nav>
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search products..." oninput="searchProducts(this.value)" onblur="hideSearchResults()">
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</header>
+
+<main>
+
+<!-- ===== DASHBOARD ===== -->
+<section class="section active" id="dashboard">
+  <div class="hero">
+    <div class="stat-card">
+      <div class="num">50+</div>
+      <div class="label">Product Categories</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">8</div>
+      <div class="label">Steps to Close</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">35%</div>
+      <div class="label">Max Commission Rate</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Quick Launch</h2>
+  </div>
+  <div class="quick-launch">
+    <div class="launch-btn" onclick="showSection('products')">
+      <div class="icon">🔧</div>
+      <div class="name">Product Catalog</div>
+    </div>
+    <div class="launch-btn" onclick="showSection('pitches')">
+      <div class="icon">💬</div>
+      <div class="name">Sales Pitches</div>
+    </div>
+    <div class="launch-btn" onclick="showSection('objections')">
+      <div class="icon">🛡️</div>
+      <div class="name">Objection Handlers</div>
+    </div>
+    <div class="launch-btn" onclick="showSection('closer')">
+      <div class="icon">🎯</div>
+      <div class="name">The Closer System</div>
+    </div>
+    <div class="launch-btn" onclick="showSection('trades')">
+      <div class="icon">🏗️</div>
+      <div class="name">Trade Reference</div>
+    </div>
+    <div class="launch-btn" onclick="showSection('policies')">
+      <div class="icon">📋</div>
+      <div class="name">Policies & HR</div>
+    </div>
+    <div class="launch-btn" onclick="window.open('https://callfortools.com','_blank')">
+      <div class="icon">🌐</div>
+      <div class="name">Online Catalog</div>
+    </div>
+    <div class="launch-btn" onclick="showChecklist()">
+      <div class="icon">✅</div>
+      <div class="name">Closing Checklist</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Closing Checklist</h2>
+    <span class="badge">Use Every Call</span>
+  </div>
+  <div class="checklist">
+    <h3>Before You Hang Up</h3>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Does Federal Express do a good job for you?</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Double check address (Make sure same for billing and shipping)</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Confirm last name of buyer</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Name of company is correct</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Go over what they are getting — give verbal total</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Purchase Order # or mark it Verbal/Shop</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">3 References if order is North of $300</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Tell them verification guy will call from 480 or 570 number — confirm address and that free tool is in there</div></div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section" id="products">
+  <div class="section-header">
+    <h2>Product Catalog</h2>
+    <span class="badge">Pricing Inside</span>
+  </div>
+  <div class="filters" id="catFilters">
+    <button class="filter-btn active" onclick="filterCat('all', this)">All Products</button>
+    <button class="filter-btn" onclick="filterCat('recip', this)">Recip Blades</button>
+    <button class="filter-btn" onclick="filterCat('portaband', this)">Portaband</button>
+    <button class="filter-btn" onclick="filterCat('hacksaw', this)">Hacksaw</button>
+    <button class="filter-btn" onclick="filterCat('skilsaw', this)">Skilsaw</button>
+    <button class="filter-btn" onclick="filterCat('jigsaw', this)">Jigsaw</button>
+    <button class="filter-btn" onclick="filterCat('oscillating', this)">Oscillating</button>
+    <button class="filter-btn" onclick="filterCat('diamond', this)">Diamond Blades</button>
+    <button class="filter-btn" onclick="filterCat('abrasive', this)">Abrasive/Grinding</button>
+    <button class="filter-btn" onclick="filterCat('miter', this)">Miter Blades</button>
+    <button class="filter-btn" onclick="filterCat('drill', this)">Drill Bits</button>
+    <button class="filter-btn" onclick="filterCat('holesaws', this)">Hole Saws</button>
+    <button class="filter-btn" onclick="filterCat('anchors', this)">Anchors</button>
+    <button class="filter-btn" onclick="filterCat('electrical', this)">Electrical</button>
+    <button class="filter-btn" onclick="filterCat('safety', this)">Safety</button>
+    <button class="filter-btn" onclick="filterCat('tape', this)">Tape & Marking</button>
+    <button class="filter-btn" onclick="filterCat('other', this)">Other</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- ===== PITCHES ===== -->
+<section class="section" id="pitches">
+  <div class="section-header">
+    <h2>Sales Pitches</h2>
+    <span class="badge">Word-for-Word Scripts</span>
+  </div>
+  <div class="pitch-grid" id="pitchGrid"></div>
+</section>
+
+<!-- ===== OBJECTIONS ===== -->
+<section class="section" id="objections">
+  <div class="section-header">
+    <h2>Objection Overcomers</h2>
+    <span class="badge">Never Get Stuck Again</span>
+  </div>
+  <div class="objection-grid" id="objectionGrid"></div>
+</section>
+
+<!-- ===== TRADES ===== -->
+<section class="section" id="trades">
+  <div class="section-header">
+    <h2>Trade Reference Guide</h2>
+    <span class="badge">Products by Trade</span>
+  </div>
+  <div class="trade-grid" id="tradeGrid"></div>
+</section>
+
+<!-- ===== CLOSER SYSTEM ===== -->
+<section class="section" id="closer">
+  <div class="section-header">
+    <h2>The High Yield Closer System</h2>
+    <span class="badge">8-Step Model</span>
+  </div>
+
+  <div class="closer-model">
+    <div class="closer-step"><div class="step-num-badge">1</div><div class="step-icon">📞</div><div class="step-label">Dial</div><div class="step-desc">Dial, Dial, Dial — and Smile</div></div>
+    <div class="closer-step"><div class="step-num-badge">2</div><div class="step-icon">🪝</div><div class="step-label">Hook</div><div class="step-desc">Get attention fast</div></div>
+    <div class="closer-step"><div class="step-num-badge">3</div><div class="step-icon">❓</div><div class="step-label">Qualify</div><div class="step-desc">Understand their world</div></div>
+    <div class="closer-step"><div class="step-num-badge">4</div><div class="step-icon">🪞</div><div class="step-label">Match</div><div class="step-desc">Mirror what they use</div></div>
+    <div class="closer-step"><div class="step-num-badge">5</div><div class="step-icon">💎</div><div class="step-label">Value</div><div class="step-desc">Why you're better</div></div>
+    <div class="closer-step"><div class="step-num-badge">6</div><div class="step-icon">🎁</div><div class="step-label">Offer</div><div class="step-desc">Stack the deal</div></div>
+    <div class="closer-step"><div class="step-num-badge">7</div><div class="step-icon">🤝</div><div class="step-label">Close</div><div class="step-desc">Control the next step</div></div>
+    <div class="closer-step"><div class="step-num-badge">8</div><div class="step-icon">💰</div><div class="step-label">Follow-Up</div><div class="step-desc">Where the money REALLY is</div></div>
+  </div>
+
+  <div class="section-header" style="margin-top:24px;">
+    <h2>Opening Scripts</h2>
+  </div>
+  <div class="pitch-grid">
+    <div class="pitch-card">
+      <div class="pitch-header"><div class="pitch-icon">🚪</div><h3>Gatekeeper Phase</h3></div>
+      <div class="pitch-body">
+        <p style="font-size:13px;color:var(--hyi-muted);margin-bottom:14px;">Key goal: Get past the gatekeeper. Find the decision maker. Stop talking after the question.</p>
+        <div class="pitch-step"><div class="step-num">1</div><div class="step-content">Volunteer <strong>as little information as possible</strong> — "Hey, this is Mark"</div></div>
+        <div class="pitch-step"><div class="step-num">2</div><div class="step-content">Sound <strong>casual and authentic</strong>. Use first name only. Assume familiarity.</div></div>
+        <div class="pitch-step"><div class="step-num">3</div><div class="step-content">Use strong language: <strong>"I need to speak with Bill"</strong></div></div>
+        <div class="pitch-step"><div class="step-num">4</div><div class="step-content">If they ask where you're calling from — <strong>be honest</strong>: you're with High Yield Industrial.</div></div>
+      </div>
+    </div>
+    <div class="pitch-card">
+      <div class="pitch-header"><div class="pitch-icon">📣</div><h3>Opening — New Prospect</h3></div>
+      <div class="pitch-body">
+        <div class="pitch-step"><div class="step-num">A</div><div class="step-content"><strong>"I understand what you're saying [Name], the fact is I have just one thing to put by you!"</strong></div></div>
+        <div class="pitch-quote">"If you like it great, if not I'll be on my way — FAIR ENOUGH?"</div>
+        <div class="pitch-step"><div class="step-num">B</div><div class="step-content"><strong>"A lot of my best customers once told me the same thing!"</strong></div></div>
+        <div class="pitch-quote">"I have just one thing to put by you! If you like it, great, if not I'll be on my way. FAIR ENOUGH?"</div>
+      </div>
+    </div>
+    <div class="pitch-card">
+      <div class="pitch-header"><div class="pitch-icon">🔄</div><h3>Opening — Paid Accounts</h3></div>
+      <div class="pitch-body">
+        <div class="pitch-quote">"Hey [Name], this is ______ with High Yield, ya know the guy who got you the blades and FREE [Tool] back in [month]?"</div>
+        <div class="pitch-step"><div class="step-num">1</div><div class="step-content">How have you been? Keeping busy?</div></div>
+        <div class="pitch-step"><div class="step-num">2</div><div class="step-content">Pump up the quality of the previous order</div></div>
+        <div class="pitch-step"><div class="step-num">3</div><div class="step-content">Tell them price is more elsewhere</div></div>
+        <div class="pitch-quote">"The reason I'm calling is I've got just ONE thing to ask you about and I'll be on my way, fair enough?"</div>
+      </div>
+    </div>
+    <div class="pitch-card">
+      <div class="pitch-header"><div class="pitch-icon">📝</div><h3>Text / Email Follow-Up</h3></div>
+      <div class="pitch-body">
+        <div class="pitch-quote">"[Buyer's Name], good speaking with you today. Here is my company contact info. I appreciate the business, have a good week."
+<br><br>
+[Your Name]<br>
+High Yield Industrial Products<br>
+Office AZ: (888) 303-0711 | PA: (570) 487-1900<br>
+Cell: [Your Cell]<br>
+Online Catalog: callfortools.com<br>
+(Give me a buzz for pricing)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:32px;"><h2>Cut &amp; Close Scripts</h2></div>
+  <div class="pitch-grid">
+    <div class="pitch-card">
+      <div class="pitch-header"><div class="pitch-icon">✂️</div><h3>Cut &amp; Close — Blades (Script 1)</h3></div>
+      <div class="pitch-body">
+        <div class="pitch-quote">"[Name] I completely understand what you're saying. Let's do this. I'm going to make this real simple — normally there are 200 blades in a box but I can get creative with new accounts! I'm going to have my warehouse guy put together just a HALF BOX — only 100 blades."</div>
+        <div class="pitch-quote">"That will allow me to show you what I can do. I'm going to leave you at the CASE LOT PRICE, mix the blades up for you, and still give you that Reciprocating Saw for FREE."</div>
+        <div class="pitch-quote">"If I did that for you [Name], will you do me one business favor in return? When you see I treat you fair and do a great job, just come back to me in the future. Fair enough?"</div>
+      </div>
+    </div>
+    <div class="pitch-card">
+      <div class="pitch-header"><div class="pitch-icon">✂️</div><h3>Cut &amp; Close — Universal</h3></div>
+      <div class="pitch-body">
+        <div class="pitch-quote">"[Name] I completely understand. How about this — I'll make this real easy."</div>
+        <div class="pitch-quote">"Are you still out there at [address]? Does Fed Ex do you a good job?"</div>
+        <div class="pitch-quote">"Forget a whole box — I'm going to mix you up a small box with [item A] and [item B]. I'll still give you the case lot price AND give you [tool] for FREE."</div>
+        <div class="pitch-quote">"When you see I treat you fair and do a great job, just come back to me in the future for repeat business. Fair enough? OK, perfect — give me 5 days and I'll get them to you. Just don't beat me up so much next time!"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POLICIES ===== -->
+<section class="section" id="policies">
+  <div class="section-header">
+    <h2>Policies &amp; HR</h2>
+    <span class="badge">Trainee Required Reading</span>
+  </div>
+  <div class="policy-grid">
+    <div class="policy-card">
+      <h3>Hours &amp; Attendance</h3>
+      <p><strong>Schedule:</strong> Monday – Thursday, 7:30 AM – 2:30 PM</p>
+      <p><strong>Lunch:</strong> 11:00 AM – 11:40 AM (Mon–Thu)</p>
+      <div class="highlight">Call Jeri in HR at (480) 303-0711 before your shift if you will be late or absent.</div>
+      <p><strong>1st Offense:</strong> Verbal Warning</p>
+      <p><strong>2nd Offense:</strong> Sent home with Written Warning</p>
+      <p><strong>3rd Offense:</strong> Possible termination</p>
+      <p><strong>No Call/No Show 3 days:</strong> Considered job abandonment / voluntary termination</p>
+    </div>
+    <div class="policy-card">
+      <h3>Commission Schedule</h3>
+      <table class="comm-table">
+        <tr><th>Monthly Volume</th><th>Rate</th></tr>
+        <tr><td>$0 – $4,999</td><td>15%</td></tr>
+        <tr><td>$5,000 – $9,999</td><td>20%</td></tr>
+        <tr><td>$10,000 – $14,999</td><td>25%</td></tr>
+        <tr><td>$15,000 – $29,999</td><td>30%</td></tr>
+        <tr><td>$30,000+</td><td>35%</td></tr>
+      </table>
+      <div class="highlight">Full time = working all but 13 hours/month. Full time qualifies you for all bonus programs.</div>
+    </div>
+    <div class="policy-card">
+      <h3>Returns &amp; Collections</h3>
+      <ul>
+        <li><strong>Full Return:</strong> Hit = original commission + ½ invoiced freight</li>
+        <li><strong>Call Tag:</strong> Same as full return + actual call tag cost</li>
+        <li><strong>Partial Return:</strong> Original commission minus new commission on kept items</li>
+        <li><strong>Collections:</strong> Hit after 120 days — full commission + ½ freight</li>
+      </ul>
+      <div class="highlight">Hourly employees also pay back commission and ½ shipping.</div>
+    </div>
+    <div class="policy-card">
+      <h3>Drop Ship Rules</h3>
+      <ul>
+        <li>Must be Class 10 client</li>
+        <li>Must be over $300</li>
+        <li>Must be a paid client in good standing</li>
+      </ul>
+      <h3 style="margin-top:16px;">Specials &amp; Overs</h3>
+      <p><strong>Extra 5% on these items when sold at book or above (Paids Only):</strong><br>
+      All First Aid Kits, Safety Glasses (MIRTNT/MIRCLR/SEQTNT/SEQCLR), All Gloves (except CAPALM), Safety Vests AC11LY (M–XXL)</p>
+      <div class="highlight">
+        Orders up to $750 → Use $100 in Overs<br>
+        Orders over $750 → Use $150 in Overs
+      </div>
+    </div>
+    <div class="policy-card">
+      <h3>Dress Code</h3>
+      <p><strong>Business Casual.</strong></p>
+      <ul>
+        <li>Slacks/dress shorts/clean jeans (no tears)</li>
+        <li>Casual shirts with collar (no T-shirts, sweatshirts)</li>
+        <li>Hair neat, facial hair trimmed</li>
+        <li>Deodorant required; no heavy cologne</li>
+      </ul>
+    </div>
+    <div class="policy-card">
+      <h3>Confidentiality</h3>
+      <p>Employees must hold in strictest confidence all proprietary information including customer lists, supplier lists, trade secrets, pricing, and all login credentials.</p>
+      <div class="highlight">For 2 years after termination, you may not use trade secrets or contact customers to compete with High Yield Industrial.</div>
+      <p>Email <strong>jay@toolsforthetrades.com</strong> to confirm you understand these terms.</p>
+    </div>
+    <div class="policy-card">
+      <h3>Computer Policy</h3>
+      <ul>
+        <li>Work use only (except during breaks)</li>
+        <li>Do NOT share username/password</li>
+        <li>No personal files, photos, music, or software</li>
+        <li>Do not open unknown emails or attachments</li>
+        <li>Report malfunctions immediately</li>
+      </ul>
+    </div>
+    <div class="policy-card">
+      <h3>Better Vendor Reference</h3>
+      <p style="color:var(--hyi-green);font-weight:600;margin-bottom:8px;">✅ Good Vendors (can reference)</p>
+      <p style="font-size:13px;color:var(--hyi-muted);">84 Lumber, ABC Supply, Ace Hardware, Acme, Allied, CAL Steam, Carrier, Elliott, Fergusons, FW Webb, Granger (needs acct#), Graybar, Johnston Supply, McCoys, Morrison Supply, Plumbers Warehouse, Pro Built, Rexel, RSC, Sherwin Williams, Sunbelt Rentals, Winnelson</p>
+      <p style="color:var(--hyi-red);font-weight:600;margin:12px 0 8px;">❌ No Good Vendors</p>
+      <p style="font-size:13px;color:var(--hyi-muted);">Fastenal, United Plumbing Supply, Menards, O'Reilly Auto Parts, Stock Building Supply, United Rentals</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ==================== DATA ====================
+const products = [
+  // RECIPROCATING BLADES
+  { cat: 'recip', sku: 'W658D', name: 'Wild 6" Recip Blade – 5/8 TPI (Wood w/ Nails Demo)', desc: 'Tall heavy wood with nails demo blade. Exclusive Micro-Edge technology for fast, aggressive cuts through nail-embedded wood.', price: '$2.79', boxQty: '200 blades/box', boxPrice: '$558', specs: ['6" Length','5/8 TPI','0.062" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W958D', name: 'Wild 9" Recip Blade – 5/8 TPI (Demo)', desc: 'Tall heavy wood with nails demo blade, 9 inch. Ideal for demolition in nail-embedded wood.', price: '$3.39', boxQty: '200 blades/box', boxPrice: '$678', specs: ['9" Length','5/8 TPI','0.062" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W1258D', name: 'Wild 12" Recip Blade – 5/8 TPI (Demo)', desc: 'Tall heavy wood with nails demo blade, 12 inch. Maximum reach for large demo cuts.', price: '$5.49', boxQty: '200 blades/box', boxPrice: '$1,098', specs: ['12" Length','5/8 TPI','0.062" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W6810D', name: 'Wild 6" Wood & Metal Recip – 8/10 TPI', desc: 'Versatile wood and metal cutting, 8/10 TPI configuration for balanced speed and control.', price: '$3.39', boxQty: '200 blades/box', boxPrice: '$678', specs: ['6" Length','8/10 TPI'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W12810D', name: 'Wild 12" Wood & Metal Recip – 8/10 TPI (Demo)', desc: 'Heavy demo blade, 12 inch. 8/10 TPI for fast, aggressive cuts. Ideal for demolition contractors.', price: '$6.09', boxQty: '200 blades/box', boxPrice: '$1,218', specs: ['12" Length','8/10 TPI','0.062" Width'], url: 'https://callfortools.com', gift: 'FREE Bosch 12 Amp Recip Saw w/ 1 box' },
+  { cat: 'recip', sku: 'W121014', name: 'Wild 12" Medium Metal & Wood – 10/14 TPI', desc: 'Versatile blade for ferrous & non-ferrous metals, plastics, wood. Enhanced control and durability. Available in packs of 5, 25, and 250.', price: '$4.35', boxQty: '200 blades/box', boxPrice: '$870', specs: ['12" Length','10/14 TPI','0.05" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W614', name: 'Wild 6" Light Metal – 14 TPI', desc: 'Clean, precise cuts in all metals. Powder metal steel construction for straighter cuts and longer life.', price: '$1.99', boxQty: '200 blades/box', boxPrice: '$398', specs: ['6" Length','14 TPI','0.035" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W618', name: 'Wild 6" Medium Metal – 18 TPI', desc: 'Best for straight cuts in all metals, non-ferrous, stainless steel, sheet metal. Reduced vibration.', price: '$1.99', boxQty: '200 blades/box', boxPrice: '$398', specs: ['6" Length','18 TPI','0.035" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W618', name: 'Wild 9" Medium Metal – 18 TPI', desc: 'Extended reach metal cutting. 18 TPI for smooth, precise cuts on medium metals.', price: '$2.89', boxQty: '200 blades/box', boxPrice: '$578', specs: ['9" Length','18 TPI','0.035" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W624', name: 'Wild 6" Light Metal – 24 TPI', desc: 'Fine, clean cuts in all metals including stainless steel and sheet metal. High precision. Available packs of 5, 25, 250.', price: '$2.49', boxQty: '200 blades/box', boxPrice: '$498', specs: ['6" Length','24 TPI','0.035" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W61418-1', name: 'Wild 6" Bi-Metal – 14/18 TPI', desc: 'Exclusive Micro-Edge technology. Higher body profile for straighter cuts. Cuts ferrous and non-ferrous metals.', price: '$3.39', boxQty: '200 blades/box', boxPrice: '$678', specs: ['6" Length','14/18 TPI','0.042" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'W91418-1', name: 'Wild 9" Bi-Metal – 14/18 TPI', desc: 'Extended reach. Micro-Edge technology. Ideal for both wood and metal cutting.', price: '$3.89', boxQty: '200 blades/box', boxPrice: '$778', specs: ['9" Length','14/18 TPI','0.042" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'RDN9V', name: 'Diablo 9" Wild/Demo Recip – 8 TPI', desc: 'Precision-ground teeth, 1 inch tall, thicker than standard blades. Exaggerated tip for plunge cuts. Reinforced tooth design for nail-embedded wood.', price: '$4.99', boxQty: '200 blades/box', boxPrice: '$998', specs: ['9" Length','8 TPI'], gift: 'FREE Dewalt 20V or Bosch 12A Recip Saw w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'MKM614', name: 'MK Morse 6" Metal Blade – 14 TPI', desc: 'Virtually unbreakable design. 14 TPI density for smooth, controlled cuts in heavy-duty metal.', price: '$2.69', boxQty: '200 blades/box', boxPrice: '$538', specs: ['6" Length','14 TPI','0.042" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'MKM618', name: 'MK Morse 6" Metal Blade – 18 TPI', desc: 'Precision cutting of medium-thickness metals. Smooth, precise, and durable.', price: '$2.69', boxQty: '200 blades/box', boxPrice: '$538', specs: ['6" Length','18 TPI','0.035" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'MKM624', name: 'MK Morse 6" Light Metal – 24 TPI', desc: 'Fine, clean cuts. Best for thin metals, stainless, and sheet metal applications.', price: '$2.69', boxQty: '200 blades/box', boxPrice: '$538', specs: ['6" Length','24 TPI','0.035" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'MKM818', name: 'MK Morse 8" Metal & Wood – 10/14 TPI', desc: 'Dual tooth configuration 10–14 TPI for versatile medium metal and wood cutting.', price: '$3.29', boxQty: '200 blades/box', boxPrice: '$658', specs: ['8" Length','10/14 TPI','0.035" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'MKM1218', name: 'MK Morse 12" Metal Blade – 18 TPI', desc: 'Precision cutting for metals 1/8"–1/4" thick. Straight cuts. 18 TPI tooth configuration.', price: '$3.99', boxQty: '200 blades/box', boxPrice: '$798', specs: ['12" Length','18 TPI','0.035" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'DS0914WBF', name: 'Diablo 9" Bi-Metal Recip – 14/18 TPI', desc: '5x performance of standard blades. Wood and metal cutting. 14/18 TPI for smooth, efficient cuts.', price: '$4.35', boxQty: '200 blades/box', boxPrice: '$870', specs: ['9" Length','14/18 TPI','0.042" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'DS0908BFD', name: 'Diablo 9" Metal Demo Recip – 8/10 TPI', desc: 'Fast, aggressive cuts through metal pipes, beams, framing. Balance of speed and durability.', price: '$6.09', boxQty: '200 blades/box', boxPrice: '$1,218', specs: ['9" Length','8/10 TPI'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'PE614D', name: 'Pro-Edge 6" Metal & Wood Demo – 14 TPI', desc: 'Professional-grade demolition blade. Excellent cutting speed for wood with nails.', price: '$2.39', boxQty: '200 blades/box', boxPrice: '$478', specs: ['6" Length','14 TPI'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'PE910D', name: 'Pro-Edge 9" Metal & Wood Demo – 10 TPI', desc: 'Fast, aggressive demolition. Heavy duty for wood and metal. 10 TPI tooth configuration.', price: '$3.59', boxQty: '200 blades/box', boxPrice: '$718', specs: ['9" Length','10 TPI','0.042" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'LE110R', name: 'LENOX 12" Recip Blade – 10/14 TPI', desc: 'Long-lasting performance for straight and curved cuts in metal, wood, and plastic. Quality Lenox brand.', price: '$4.39', boxQty: '200 blades/box', boxPrice: '$878', specs: ['12" Length','10/14 TPI','0.050" Width'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'EZ68C', name: 'EZARC Carbide 6" Recip – 8 TPI', desc: 'Up to 50x longer life than bi-metal blades. Advanced carbide technology. Cuts wood, metal, and more.', price: '$8.79', boxQty: '25 blades/box', boxPrice: '$219.75', specs: ['6" Length','8 TPI','Carbide'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'EZ128C', name: 'EZARC Carbide 12" Recip – 8 TPI', desc: '50x longer life. Carbide technology for extreme performance in toughest metal cutting applications.', price: '$17.49', boxQty: '25 blades/box', boxPrice: '$436.25', specs: ['12" Length','8 TPI','Carbide'], url: 'https://callfortools.com' },
+  { cat: 'recip', sku: 'EZ66C', name: 'EZARC Carbide 6" Compact Recip', desc: 'Powerful cutting in compact spaces. 50x longer life over bi-metal blades. Carbide technology.', price: '$8.79', boxQty: '25 blades/box', boxPrice: '$219.75', specs: ['6" Compact','Carbide'], url: 'https://callfortools.com' },
+  // PORTABAND
+  { cat: 'portaband', sku: 'MKM1610', name: 'MK Morse Portaband Blade – 10 TPI (27-3/8")', desc: 'Matrix II bimetal cutting edge. Shock resistant teeth for machining metals. Fast and long-lasting. Sizes: 8/11, 14, 14/18, 18, 24 TPI.', price: '$12.99', boxQty: '100 blades/box', boxPrice: '$1,299', specs: ['10 TPI','27-3/8" Length','Bimetal'], gift: 'FREE Bosch 4½" Grinder w/ full box', url: 'https://callfortools.com' },
+  { cat: 'portaband', sku: 'MKM1614', name: 'MK Morse Portaband Blade – 14 TPI (27-3/8")', desc: 'USA Made. Matrix II bimetal. Reduced breakage and high resistance to heat and wear.', price: '$12.99', boxQty: '100 blades/box', boxPrice: '$1,299', specs: ['14 TPI','27-3/8" Length','Bimetal'], gift: 'FREE Bosch 4½" Grinder w/ full box', url: 'https://callfortools.com' },
+  { cat: 'portaband', sku: 'MKM1618', name: 'MK Morse Portaband Blade – 18 TPI', desc: 'USA Made. Ideal for thin metal tubing and sheet metal. Fast cut, long life.', price: '$12.99', boxQty: '100 blades/box', boxPrice: '$1,299', specs: ['18 TPI','Bimetal'], gift: 'FREE Bosch 4½" Grinder w/ full box', url: 'https://callfortools.com' },
+  { cat: 'portaband', sku: 'SBRPRAP6', name: 'Portaband Blade – 6 TPI (Pruning)', desc: 'Aggressive pruning design for outdoor and landscaping portaband applications.', price: '$5.99', boxQty: '50 blades/box', boxPrice: '$299.50', specs: ['6 TPI','Portaband'], url: 'https://callfortools.com' },
+  // HACKSAW
+  { cat: 'hacksaw', sku: 'W658D', name: 'Steel Edge Hacksaw Blades – 14 TPI', desc: 'Laser welded into flexible spring steel reinforced back. Lasts longer and cuts through stainless flawlessly. Premium cobalt construction.', price: '$1.99', boxQty: '400 blades/box', boxPrice: '$796', specs: ['14 TPI','Spring Steel'], url: 'https://callfortools.com' },
+  { cat: 'hacksaw', sku: 'DS0912BW', name: 'Steel Edge Hacksaw Blades – 18 TPI', desc: 'Laser welded, flexible spring steel back. Premium cobalt. Excellent for metal cutting at 18 TPI.', price: '$1.99', boxQty: '400 blades/box', boxPrice: '$796', specs: ['18 TPI','Spring Steel'], url: 'https://callfortools.com' },
+  { cat: 'hacksaw', sku: 'DS0914WBF', name: 'Steel Edge Hacksaw Blades – 24 TPI', desc: 'Fine teeth for precision hacksaw cuts. Laser welded, cobalt construction.', price: '$1.99', boxQty: '400 blades/box', boxPrice: '$796', specs: ['24 TPI','Spring Steel'], url: 'https://callfortools.com' },
+  { cat: 'hacksaw', sku: 'DS0908BFD', name: 'Steel Edge Hacksaw Blades – 32 TPI', desc: 'Finest pitch hacksaw blade for very thin metals, tubing, and precision work.', price: '$1.99', boxQty: '400 blades/box', boxPrice: '$796', specs: ['32 TPI','Spring Steel'], url: 'https://callfortools.com' },
+  // SKILSAW
+  { cat: 'skilsaw', sku: 'W658D', name: 'Skilsaw Blade 7-1/4" – 24 Tooth', desc: 'American made, carbide teeth, thin kerf, diamond knockout. For framing and ripping. Guys love them.', price: '$13.99', boxQty: '144 blades/box', boxPrice: '$2,014.56', specs: ['7-1/4"','24 Tooth','Carbide','Thin Kerf'], gift: 'FREE Tool w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'skilsaw', sku: 'W958D', name: 'Skilsaw Blade 6-1/2" – 24 Tooth', desc: 'American made carbide teeth, thin kerf. For framing, ripping, and general circular saw use.', price: '$13.99', boxQty: '144 blades/box', boxPrice: '$2,014.56', specs: ['6-1/2"','24 Tooth','Carbide'], gift: 'FREE Tool w/ 1 box', url: 'https://callfortools.com' },
+  // JIGSAW
+  { cat: 'jigsaw', sku: 'T101D', name: 'Bosch T-Shank Jigsaw Blade – Wood 5-6 TPI (4")', desc: 'High speed steel. Fast clean cuts. Outlasts any other jigsaw blade 2:1. T-shank fits all modern jigsaws.', price: '$2.99', boxQty: '200 blades/box', boxPrice: '$598', specs: ['4" Length','5-6 TPI','T-Shank','Wood'], gift: 'FREE Bosch Jigsaw w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'jigsaw', sku: 'T117AF', name: 'Bosch T-Shank Jigsaw Blade – Metal 17-24 TPI (3")', desc: 'Clean 17-24 TPI metal jigsaw blade. High speed steel construction.', price: '$2.99', boxQty: '200 blades/box', boxPrice: '$598', specs: ['3" Length','17-24 TPI','T-Shank','Metal'], gift: 'FREE Bosch Jigsaw w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'jigsaw', sku: 'T127DF', name: 'Bosch T-Shank Jigsaw Blade – Multi-Material', desc: 'Cuts aluminum, fiberglass, and plastic. Versatile multi-material blade.', price: '$2.99', boxQty: '200 blades/box', boxPrice: '$598', specs: ['T-Shank','Multi-Material'], gift: 'FREE Bosch Jigsaw w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'jigsaw', sku: 'T101AO', name: 'Bosch Jigsaw Blade – Splinter Free Wood (Down)', desc: 'Produces splinter-free cuts on both sides. Cuts on downstroke to reduce splintering.', price: '$2.99', boxQty: '200 blades/box', boxPrice: '$598', specs: ['T-Shank','Wood','Splinter-Free'], url: 'https://callfortools.com' },
+  { cat: 'jigsaw', sku: 'T101B', name: 'Bosch Jigsaw Blade – Splinter Free Wood (Up)', desc: 'Cuts on upstroke to reduce splintering. Precision cutting in wood and laminates.', price: '$2.99', boxQty: '200 blades/box', boxPrice: '$598', specs: ['T-Shank','Wood','Upstroke'], url: 'https://callfortools.com' },
+  // OSCILLATING
+  { cat: 'oscillating', sku: 'OSL114F', name: 'Bosch Starlock Oscillating Blade – Wood/Metal (1-1/4")', desc: '8% Cobalt. Starlock compatible (Bosch, Fein, Makita, Milwaukee + more). Tons of life. NOT compatible with Dewalt.', price: '$12.99', boxQty: '50 blades/box', boxPrice: '$649.50', specs: ['1-1/4" Width','Starlock','Bi-Metal'], gift: 'FREE Oscillating Tool w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'oscillating', sku: 'OSL212F', name: 'Bosch Starlock Oscillating Blade – 2-1/2" Wide', desc: 'Wide cut oscillating blade with Starlock interface. Bi-metal construction for fast blade changes.', price: '$12.99', boxQty: '50 blades/box', boxPrice: '$649.50', specs: ['2-1/2" Width','Starlock','Bi-Metal'], gift: 'FREE Oscillating Tool w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'oscillating', sku: 'OSL312F', name: 'Bosch Starlock Oscillating Blade – 3-1/2" Wide', desc: 'Maximum width oscillating blade. Starlock for tool-free attachment. Fast cuts in wood and metal.', price: '$12.99', boxQty: '50 blades/box', boxPrice: '$649.50', specs: ['3-1/2" Width','Starlock','Bi-Metal'], gift: 'FREE Oscillating Tool w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'oscillating', sku: 'OSL312LG', name: 'Bosch StarlockMax Oscillating Blade – Long Reach', desc: 'Compatible with Starlock, StarlockPlus, StarlockMax, and OIS tools. Extended reach for deep cuts.', price: '$12.99', boxQty: '50 blades/box', boxPrice: '$649.50', specs: ['StarlockMax','Long Reach'], gift: 'FREE Oscillating Tool w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'oscillating', sku: 'OSL114JF', name: 'Bosch Starlock Oscillating Blade – Jab/Plunge', desc: 'Designed for optimal performance with Starlock-compatible oscillating tools. Precision plunge cuts.', price: '$12.99', boxQty: '50 blades/box', boxPrice: '$649.50', specs: ['Starlock','Jab Cut'], gift: 'FREE Oscillating Tool w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'oscillating', sku: 'EZ801104', name: 'EZARC Oscillating Blade – BI-Metal Universal', desc: 'Universal quick-release interface. Durable BI-METAL for long blade life. Cuts nails and sheet metal.', price: '$2.09', boxQty: '50 blades/box', boxPrice: '$104.50', specs: ['BI-Metal','Universal OIS'], url: 'https://callfortools.com' },
+  { cat: 'oscillating', sku: 'EZ801113', name: 'EZARC Oscillating Blade – Super Endurance', desc: 'Super endurance for hardened materials, stainless steel, hardened screws, nails, fiberglass.', price: '$2.09', boxQty: '50 blades/box', boxPrice: '$104.50', specs: ['BI-Metal','Hardened Materials'], url: 'https://callfortools.com' },
+  // MITER
+  { cat: 'miter', sku: '1024', name: 'Bosch Miter Blade 10" – 24 Tooth', desc: 'Brute Carbide — twice as strong as standard carbide alloys. Excellent cut. American made. For framing and ripping.', price: '$39.90', boxQty: 'Sold individually', boxPrice: 'Supply house: ~$45', specs: ['10" Diameter','24 Tooth','Brute Carbide'], url: 'https://callfortools.com' },
+  { cat: 'miter', sku: '1040', name: 'Bosch Miter Blade 10" – 40 Tooth', desc: 'Brute Carbide twice as strong as standard. 40 tooth for finish cuts and trim.', price: '$46.90', boxQty: 'Sold individually', boxPrice: 'Supply house: ~$51', specs: ['10" Diameter','40 Tooth','Brute Carbide'], url: 'https://callfortools.com' },
+  { cat: 'miter', sku: '1060', name: 'Bosch Miter Blade 10" – 60 Tooth', desc: 'Brute Carbide 60 tooth for very clean finish cuts in wood and aluminum trim.', price: '$62.90', boxQty: 'Sold individually', boxPrice: 'Supply house: ~$75', specs: ['10" Diameter','60 Tooth','Brute Carbide'], url: 'https://callfortools.com' },
+  { cat: 'miter', sku: '1280', name: 'Bosch Miter Blade 12" – 80 Tooth', desc: 'Brute Carbide 80 tooth — CLOSEOUT price. Best finish blade for the chopsaw. Maximum cut quality.', price: '$82.90', boxQty: 'Sold individually', boxPrice: 'Supply house: ~$89', specs: ['12" Diameter','80 Tooth','CLOSEOUT'], url: 'https://callfortools.com' },
+  // ABRASIVE / GRINDING
+  { cat: 'abrasive', sku: 'W618', name: '4-1/2" Cutting/Grinding Disc – American Made', desc: '100% ABRASIVE with no fillers. Made by Edmar. Both cuts fast AND lasts long. Contractors love them.', price: '$2.99', boxQty: '200 discs/box', boxPrice: '$598', specs: ['4-1/2"','100% Abrasive','American Made'], gift: 'FREE Bosch Grinder w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'abrasive', sku: 'FLAP40', name: 'Industrial Zirconia Flap Disc – 40 Grit', desc: 'Outperform Resin Fiber Discs. Bonded abrasive wears away exposing fresh grit. Cooler temperature for longer lasting quick stock removal.', price: '$7.99', boxQty: '200 discs/box', boxPrice: '$1,596', specs: ['40 Grit','Zirconia','4-1/2"'], gift: '2 FREE Bosch Grinders w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'abrasive', sku: 'FLAP60', name: 'Industrial Zirconia Flap Disc – 60 Grit', desc: 'Industrial zirconia for weld cleanup and heavy stock removal. Cooler cut, longer life than standard.', price: '$7.99', boxQty: '200 discs/box', boxPrice: '$1,596', specs: ['60 Grit','Zirconia'], gift: '2 FREE Bosch Grinders w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'abrasive', sku: 'FLAP80', name: 'Industrial Zirconia Flap Disc – 80 Grit', desc: 'Fine finish flap disc. Zirconia grit for blending and finishing applications.', price: '$7.99', boxQty: '200 discs/box', boxPrice: '$1,596', specs: ['80 Grit','Zirconia'], gift: '2 FREE Bosch Grinders w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'abrasive', sku: 'ABWHL14', name: 'Abrasive Wheel 14" Gas (20mm arbor)', desc: 'American made, 100% abrasive, triple fiberglass reinforced. Fast, long-lasting, one of the QUIETEST on the market. For gas powered cut-off/quickie saw.', price: '$14.99', boxQty: '50 wheels/box', boxPrice: '$749.50', specs: ['14" Diameter','20mm Arbor','Triple Fiberglass'], url: 'https://callfortools.com' },
+  { cat: 'abrasive', sku: 'ABWHL12', name: 'Abrasive Wheel 12" Electric Chop Saw', desc: 'American made, 100% abrasive, triple fiberglass reinforced. For electric chop saw applications.', price: '$9.99', boxQty: '50 wheels/box', boxPrice: '$499.50', specs: ['12" Diameter','Electric Chop Saw','Triple Fiberglass'], url: 'https://callfortools.com' },
+  // DIAMOND BLADES
+  { cat: 'diamond', sku: 'RIPPER12', name: 'High Yield Ripper 12" Diamond Blade', desc: 'Premium laser-welded. 33% diamond concentrate vs standard 25%. General-purpose cutting in concrete, masonry, stone, asphalt. Exceptional speed and precision.', price: 'Call', boxQty: 'Drop ship available', boxPrice: 'Call for pricing', specs: ['12" Diameter','Laser Welded','33% Diamond'], url: 'https://callfortools.com' },
+  { cat: 'diamond', sku: 'RIPPER14', name: 'High Yield Ripper 14" Diamond Blade', desc: 'Premium laser-welded general-purpose blade. Fast cutting and long durability for concrete, masonry, stone, asphalt.', price: 'Call', boxQty: 'Drop ship available', boxPrice: 'Call for pricing', specs: ['14" Diameter','Laser Welded'], url: 'https://callfortools.com' },
+  { cat: 'diamond', sku: 'WILD45', name: 'High Yield Wild 4-1/2" Diamond Blade', desc: 'Angle grinder diamond blade. 33% diamond concentrate. For concrete, brick, block — segmented or turbo cut.', price: '$10.79', boxQty: 'Box pricing available', boxPrice: 'Call for box price', specs: ['4-1/2" Diameter','Angle Grinder'], url: 'https://callfortools.com' },
+  { cat: 'diamond', sku: 'TURBO4', name: 'Turbo Diamond Blade 4"', desc: 'Turbo rim design for smooth and clean cuts. Ideal for contractors and tile setters. Concrete, stone, masonry.', price: '$10.79', boxQty: 'Sold individually', boxPrice: 'Call', specs: ['4" Diameter','Turbo Rim'], url: 'https://callfortools.com' },
+  { cat: 'diamond', sku: 'TURBO45', name: 'Turbo Diamond Blade 4-1/2"', desc: 'Turbo rim. Clean, precise cuts in concrete, stone, masonry. For angle grinders.', price: '$10.79', boxQty: 'Sold individually', boxPrice: 'Call', specs: ['4-1/2" Diameter','Turbo Rim'], url: 'https://callfortools.com' },
+  { cat: 'diamond', sku: 'CTP4', name: 'Continuous Rim Diamond Blade 4" (Tile/Porcelain)', desc: 'Exceptional durability and precision for tiles, porcelain, marble, masonry. Chip-free cuts.', price: '$13.19', boxQty: 'Sold individually', boxPrice: 'Call', specs: ['4" Diameter','Continuous Rim','Tile/Porcelain'], url: 'https://callfortools.com' },
+  { cat: 'diamond', sku: 'CTR4', name: 'CTR Continuous Rim 4" (Tile/Marble)', desc: 'Clean, chip-free cuts. For tile setters working on delicate tile, marble, porcelain.', price: '$13.19', boxQty: 'Sold individually', boxPrice: 'Call', specs: ['4" Diameter','CTR','Wet/Dry'], url: 'https://callfortools.com' },
+  { cat: 'diamond', sku: 'METALKING45', name: 'MetalKing 4-1/2" Diamond Blade (Metal)', desc: '0.050" width for clean, fast cuts in metal. Cutting through metal studs with precision and efficiency.', price: '$20.09', boxQty: 'Sold individually', boxPrice: 'Call', specs: ['4-1/2" Diameter','Metal Cutting'], url: 'https://callfortools.com' },
+  { cat: 'diamond', sku: 'TUCK4', name: 'Tuckpointing Blade 4" (Mortar Removal)', desc: 'For mortar joint removal and preparing concrete surfaces for new mortar applications. Precision and durability.', price: 'Call', boxQty: 'Box pricing available', boxPrice: 'Call', specs: ['4" Diameter','Tuckpointing','Mortar Removal'], url: 'https://callfortools.com' },
+  { cat: 'diamond', sku: 'LANCER12', name: 'Lancer 12" Diamond Blade (Asphalt/Green Concrete)', desc: 'High-speed saw blade. Best for asphalt and green concrete. Laser welded, fast cutting.', price: 'Call', boxQty: 'Drop ship available', boxPrice: 'Call', specs: ['12" Diameter','High Speed Saw'], url: 'https://callfortools.com' },
+  // DRILL BITS
+  { cat: 'drill', sku: 'BG13PC', name: 'Pro-Edge 13-Piece Jobber Drill Bit Kit (1/16"–1/4")', desc: '13 high-quality black & gold jobber drill bits. 1/16" to 1/4" by 64ths. 135-degree split point.', price: '$37.79', boxQty: '6 kits/box', boxPrice: '$226.74', specs: ['1/16"–1/4"','13 Piece','Black & Gold'], url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'SHD29PC', name: 'Pro-Edge 29-Piece Jobber Drill Bit Kit (1/16"–1/2")', desc: 'Complete range 1/16" to 1/2" by 64ths. Heavy duty black and gold. American Made.', price: '$164.09', boxQty: '6 kits/box', boxPrice: '$984.54', specs: ['1/16"–1/2"','29 Piece','Black & Gold'], gift: 'FREE Bosch Grinder w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'BG29PC', name: 'Pro-Edge 29-Piece Heavy Duty Bit Kit (Black & Gold)', desc: '29 pieces, 1/16" to 1/2" by 64ths. 135° split point, high-pressure vacuum heat treated. Comes in metal Hoyt box. American Made. Snap-On quality at fraction of the price.', price: '$99.90', boxQty: '6 kits/box', boxPrice: '$599.40', specs: ['29 Piece','135° Split Point','Metal Case'], gift: 'FREE Bosch Grinder w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'SDS149', name: 'Irwin SDS Plus Bit – 1/4" x 6"', desc: 'Patented flute design, tungsten-carbide quad-cutting tip. Less vibration, faster drilling, rounder holes for better anchoring. Fits all Hilti and Bosch SDS drills.', price: '$5.99', boxQty: '200 bits/box', boxPrice: '$1,198', specs: ['1/4" x 6"','SDS Plus','Quad-Tip'], url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'SDS2', name: 'Irwin SDS Plus Bit – 3/16" x 6"', desc: 'SDS Plus, tungsten-carbide quad tip. Faster drilling and rounder holes for anchors.', price: '$6.49', boxQty: '200 bits/box', boxPrice: '$1,298', specs: ['3/16" x 6"','SDS Plus'], url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'AUGER34', name: 'Irwin 3/4" Auger Bit (17")', desc: 'Irwin invented the auger bit — the best on the market. Patented Nail Buster technology. Combination of WeldTec cutting edge, fully forged ultra wide flute, aggressive screw.', price: '$32.90', boxQty: 'Sold individually', boxPrice: 'Supply house: ~$100', specs: ['3/4"','17" Length','Nail Buster'], url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'AUGER1', name: 'Irwin 1" Auger Bit (17")', desc: 'Irwin Nail Buster technology. WeldTec cutting edge. Best bit on the market — hands down.', price: '$49.90', boxQty: 'Sold individually', boxPrice: 'Supply house: ~$100+', specs: ['1"','17" Length','Nail Buster'], url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'SPADE12', name: 'Bosch Spade Bit 1/2"', desc: 'Full-cone threaded tip pulls the bit through with less effort and vibration. Hex shank with power groove. Up to 10X faster than conventional spade bits.', price: '$2.99', boxQty: '100 bits/box', boxPrice: '$299', specs: ['1/2"','Hex Shank','10X Faster'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'SPADE1', name: 'Bosch Spade Bit 1"', desc: 'Full-cone threaded tip, hex shank with power groove. 10X faster than conventional spade bits. For fast clean holes in wood.', price: '$4.99', boxQty: '100 bits/box', boxPrice: '$499', specs: ['1"','Hex Shank','10X Faster'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'SPEEDBOR6PC', name: 'Irwin SpeedBor 6-Piece Spade Bit Set (3/8"–1-3/4")', desc: 'Best spade bit set on market. Patented grooved points and Blue Groove cutting edges — 4X faster. 3/8" up to 1-3/4" in set.', price: '$29.90', boxQty: '24 sets/box', boxPrice: '$717.60', specs: ['6-Piece','3/8"–1-3/4"','4X Faster'], url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'SELFFD1', name: 'Self-Feed Bit 1-1/8"', desc: 'American made. Three times the cutting edges. Patented Aggressive Screw Pitch. Fastest drilling self-feed bit. Replaceable screw tips, re-sharpenable edges.', price: '$37.90', boxQty: '20 bits/box', boxPrice: '$758', specs: ['1-1/8"','Self-Feed','USA Made'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'SELFFD2', name: 'Self-Feed Bit 1-3/8"', desc: 'American made, three times the cutting edges. Patented Aggressive Screw Pitch — fastest self-feed on market.', price: '$35.90', boxQty: '20 bits/box', boxPrice: '$718', specs: ['1-3/8"','Self-Feed','USA Made'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'SELFFD3', name: 'Self-Feed Bit 2-9/16"', desc: 'Large diameter self-feed. Three cutting edges, patented screw pitch. Most popular sizes.', price: '$39.90', boxQty: '20 bits/box', boxPrice: '$798', specs: ['2-9/16"','Self-Feed','USA Made'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'UNIBITS', name: '5-Piece Cobalt Unibit Set (Step Bits)', desc: 'Cobalt steel for longer life and faster cutting. Auto-deburr as you drill. Tri-flat shank, 135° split point. Set includes #1, #3, #4, #8, #12. Over $300 value for only $99 each.', price: '$99.00', boxQty: '6 sets/box', boxPrice: '$594', specs: ['5-Piece','Cobalt','Step Bits'], url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'MSNRY532', name: 'Masonry Bit 5/32" x 4" (Straight Shank)', desc: 'Carbide tipped, copper brazed for maximum heat resistance. Fits all standard hammer drills.', price: '$1.49', boxQty: '200 bits/box', boxPrice: '$214.56', specs: ['5/32" x 4"','Carbide Tipped','Hammer Drill'], url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'MSNRY14', name: 'Masonry Bit 1/4" x 4" (Straight Shank)', desc: 'Carbide tipped, copper brazed. Supply house price: $3.90. Our price: $1.49.', price: '$1.49', boxQty: '200 bits/box', boxPrice: '$214.56', specs: ['1/4" x 4"','Carbide Tipped'], url: 'https://callfortools.com' },
+  { cat: 'drill', sku: 'MSNRY38', name: 'Masonry Bit 3/8" x 6" (Straight Shank)', desc: 'Carbide tipped. For larger anchor holes and concrete fastening. Supply house $8.90.', price: '$5.99', boxQty: '200 bits/box', boxPrice: '$862.56', specs: ['3/8" x 6"','Carbide Tipped'], url: 'https://callfortools.com' },
+  // HOLESAWS
+  { cat: 'holesaws', sku: 'SHS2-916', name: 'Pro-Edge 14-Piece Hole Saw Kit (3/4"–3")', desc: 'American Made. Blow mold plastic case. Bi-metal RC-67 holesaws 3/4" to 3". Alternate 4/6 teeth for reduced noise and better performance. Supply house ~$300, our price $235.55.', price: '$235.55', boxQty: 'Sold as kit', boxPrice: 'Supply house: ~$300', specs: ['14-Piece','3/4"–3"','Bi-Metal'], url: 'https://callfortools.com' },
+  { cat: 'holesaws', sku: 'SHS3', name: 'Pro-Edge 3" Hole Saw', desc: 'Strength and lightness. Precise and efficient cuts in variety of materials. Bi-metal construction.', price: 'Call', boxQty: 'Sold individually', boxPrice: 'Call', specs: ['3" Diameter','Bi-Metal'], url: 'https://callfortools.com' },
+  // ANCHORS & FASTENERS
+  { cat: 'anchors', sku: 'COMBO', name: 'EZ Zip-It Anchor Kit (Drywall) – Zinc', desc: 'Complete kits in packs of 50. Deep thread for strong hold in 3/8", 1/2", 5/8" drywall. For drilling into drywall.', price: '$19.90', boxQty: '10 kits/box', boxPrice: '$199', specs: ['50-Count','Zinc','Drywall'], url: 'https://callfortools.com' },
+  { cat: 'anchors', sku: 'PF06304', name: 'Drop-In Anchor 1/4" (Concrete)', desc: 'Power Fasteners carbon steel, internally threaded, flush style (not flange). For concrete. Normal $60/50 box.', price: '$39.00', boxQty: '50 per box, 10 boxes/case', boxPrice: '$390/case', specs: ['1/4"','Carbon Steel','Flush','Concrete'], url: 'https://callfortools.com' },
+  { cat: 'anchors', sku: 'PF06308', name: 'Drop-In Anchor 1/2" (Concrete)', desc: 'Power Fasteners carbon steel, internally threaded. Flush style for concrete anchoring.', price: '$45.00', boxQty: '50 per box, 10 boxes/case', boxPrice: '$450/case', specs: ['1/2"','Carbon Steel','Flush','Concrete'], url: 'https://callfortools.com' },
+  { cat: 'anchors', sku: 'PF02844', name: 'Concrete Screw Anchor Phillips 1/4" x 1-1/2"', desc: 'Phillips-type head. Eliminates need for anchor sleeve. For concrete, block, brick, or stone.', price: '$0.99', boxQty: '100/box, 500 min', boxPrice: '$98.75/box of 100', specs: ['1/4" x 1-1/2"','Phillips','Concrete Screw'], url: 'https://callfortools.com' },
+  { cat: 'anchors', sku: 'PF02846', name: 'Concrete Screw Anchor Phillips 1/4" x 2"', desc: 'Phillips-type. Medium to heavy-duty in concrete, block, brick, stone. 2" length.', price: '$1.99', boxQty: '100/box', boxPrice: '$198.75/box', specs: ['1/4" x 2"','Phillips'], url: 'https://callfortools.com' },
+  { cat: 'anchors', sku: 'SYGANCHOR', name: 'EZ Anchor Kit Nylon (Drywall)', desc: 'Ribbed design for strong secure grip. Reliable during installation. For drywall applications.', price: '$19.90', boxQty: '10 kits/box', boxPrice: '$199', specs: ['Nylon','Drywall','Ribbed Design'], url: 'https://callfortools.com' },
+  // ELECTRICAL
+  { cat: 'electrical', sku: 'BAGGER1', name: 'Gardner Bender Red Wire Nuts (Bag of 50)', desc: 'Gardner Bender new Ultras. 600V UL Listed. Finger friendly. Longer springs than Ideal or 3M for widest wire range. Wire range: 2 #22 to 4 #10.', price: '$39.99/bag', boxQty: '20 bags/box', boxPrice: '$798 box / 2 boxes + FREE Bosch 18V Drill = $1,596', specs: ['600V','UL Listed','2#22–4#10'], gift: 'FREE Bosch 18V Drill w/ 2 boxes', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'BAGGERY1', name: 'Gardner Bender Yellow Wire Nuts (Bag of 50)', desc: 'Gardner Bender Ultras. 600V UL Listed. Longer springs. Wire range: 2 #22 to 3 #12. Supply house: 7-8¢ each. Our price: <6.5¢ each.', price: '$34.99/bag', boxQty: '20 bags/box', boxPrice: '$699 box / 2 boxes + FREE Bosch 18V Drill = $1,398', specs: ['600V','UL Listed','2#22–3#12'], gift: 'FREE Bosch 18V Drill w/ 2 boxes', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'BAGGERT1', name: 'Gardner Bender Tan Wire Nuts (Bag of 50)', desc: 'Gardner Bender Ultras. 600V UL Listed. Longest springs. Wire range: 3 #22 to 3 #10. Supply house: 8-9¢ each.', price: '$44.99/bag', boxQty: '20 bags/box', boxPrice: '$899 box / 2 boxes + FREE Bosch 18V Drill = $1,798', specs: ['600V','UL Listed','3#22–3#10'], gift: 'FREE Bosch 18V Drill w/ 2 boxes', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'SMBLUE', name: 'Gardner Bender Blue Wire Nuts – HVAC Small (per 1000)', desc: 'Small blue wire nuts for HVAC applications. Gardner Bender Ultras. 600V UL listed.', price: '$45.90/bag', boxQty: '12 bags/box', boxPrice: '$550.80 box', specs: ['Small','Blue','HVAC'], gift: 'FREE Bosch 18V Drill w/ 2 boxes', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'SMORANGE', name: 'Gardner Bender Orange Wire Nuts – HVAC Small (per 1000)', desc: 'Small orange wire nuts for HVAC. Gardner Bender Ultras. 600V UL listed.', price: '$48.90/bag', boxQty: '12 bags/box', boxPrice: '$586.80 box', specs: ['Small','Orange','HVAC'], gift: 'FREE Bosch 18V Drill w/ 2 boxes', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'CABTIE7', name: 'Cable Ties 7" – White/Natural', desc: 'USA Made. UL Listed. Packs of 100. Finger friendly. Supply house: ~$69/1000. Our price: $49.90/1000.', price: '$49.90/1000', boxQty: '10 bags/box', boxPrice: '$399 box', specs: ['7" Length','Natural/White','USA Made'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'CABTIE11', name: 'Cable Ties 11" – White/Natural', desc: 'USA Made. UL Listed. 100/pack. Supply house: ~$99/1000. Our price: $79.90/1000.', price: '$79.90/1000', boxQty: '10 bags/box', boxPrice: '$699 box', specs: ['11" Length','Natural/White','USA Made'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'CABTIE14', name: 'Cable Ties 14" – White/Natural', desc: 'USA Made. UL Listed. 100/pack. Heavy duty 14 inch ties. Supply house: ~$120/1000.', price: '$89.90/1000', boxQty: '10 bags/box', boxPrice: '$799 box', specs: ['14" Length','Natural/White'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'CABTIE18', name: 'Heavy Duty Cable Ties 18" (175 lb)', desc: 'American Elite Moulding (Manufacturer of the Year). 100% Nylon, 175 lb tensile strength. HVAC contractor favorite.', price: '$11.90/bag', boxQty: '50 bags/box', boxPrice: '$595 box', specs: ['18"','175 lb','Heavy Duty'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'CABTIE24', name: 'Heavy Duty Cable Ties 24" (175 lb)', desc: 'American Elite Moulding. 100% Nylon, 175 lb tensile strength. HVAC specialty.', price: '$16.90/bag', boxQty: '50 bags/box', boxPrice: '$845 box', specs: ['24"','175 lb','Heavy Duty'], gift: 'FREE Bosch 18V Drill w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'VELCRO12', name: 'SpeedWrap Velcro Tie 75ft Roll – 1/2"', desc: 'Cut to size. No adhesives — never falls apart. Supply house ~$40. Our price: $34.90. Comes in Black, White, Blue, Orange, Red Fire Retardant.', price: '$34.90/roll', boxQty: '24 rolls/box', boxPrice: '$837.60 box', specs: ['1/2" Wide','75 ft Roll','Cut to Size'], gift: 'FREE Safety Glasses w/ 1 box', url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'ETAPE', name: '3M Electric Tape – 3/4" x 66ft (7 mil)', desc: '3M high voltage tape. Same specs as Scotch-33 Plus. Flame retardant, cold weather resistant. American made. Home Depot $5.86, our price: $2.09/roll delivered.', price: '$2.09/roll', boxQty: '600 rolls/box', boxPrice: '$1,254', specs: ['3/4" x 66ft','7 mil','Flame Retardant'], url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'NUTDRVR', name: 'Pro-Edge Magnetic Nut Setter 1/4" (Various)', desc: 'Exact fit, precision formed, high quality tool steel with standard 1/4" hex drive. Sizes 1/4" to 7/16", lengths 1-3/4" to 6". On special $2.49.', price: '$2.49', boxQty: 'Multiples of 6', boxPrice: 'Call', specs: ['1/4" Hex Drive','Magnetic','Pro-Edge'], url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'WIREMK', name: 'Wire Marking Books (3M / T&B)', desc: 'Thomas & Betts or 3M cloth-backed, super durable. 10 pages each. Supply house: $19. Our price: $15.90 each.', price: '$15.90', boxQty: '24 books/box', boxPrice: '$381.60 box', specs: ['10 Pages','Cloth Backed','Numbers or Letters'], url: 'https://callfortools.com' },
+  { cat: 'electrical', sku: 'DYMOREF', name: 'Dymo D1 Refill Tape (Various Widths)', desc: 'Closeout on D1 refill tape for Dymo Labelmakers. 3/8", 1/2", 3/4" widths. Regular $35, our price $29 each.', price: '$29.00', boxQty: '12/box', boxPrice: '$348 box', specs: ['3/8" / 1/2" / 3/4"','Dymo D1','Closeout'], url: 'https://callfortools.com' },
+  // SAFETY
+  { cat: 'safety', sku: 'AC11LY', name: 'Safety Vest Class 2 – Lime Green w/ Zipper', desc: 'ANSI approved Class 2. Lime green, 3M silver stripes, zipper (not velcro), pockets. Sizes M–5X. Supply house $25, our price $11.49.', price: '$11.49', boxQty: '24/box', boxPrice: '$275.76', specs: ['Class 2','ANSI','M–5X','Zipper'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'HARDHAT', name: 'Cordova Full Brim Hard Hat – 6pt Ratchet', desc: 'American made. 6-point ratchet suspension, impact absorbing ridges. ANSI/ISEA Z89.1 Class E & G and OSHA standards. Colors: Yellow, White, Neon Green.', price: '$25.79', boxQty: '10/box', boxPrice: '$257.90', specs: ['Full Brim','6-Point','ANSI Class E&G'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'HARDHATFB', name: 'Cordova Baseball Style Hard Hat', desc: 'American made baseball style. 6-point ratchet, impact absorbing. ANSI/ISEA Z89.1. Colors: Blue, Yellow, Red.', price: '$18.29', boxQty: '10/box', boxPrice: '$182.90', specs: ['Baseball Style','6-Point','ANSI'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'MIRCLR', name: 'Safety Glasses – Clear Lens (Mirage/Sequel)', desc: 'OSHA approved. Look like Oakley wraparounds. Rubber over nose and ears — won\'t fall off. Home Depot $15, our price $4.99/pair.', price: '$4.99', boxQty: '12 dozen/box', boxPrice: '$574.56', specs: ['Clear Lens','OSHA Approved','Wraparound'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'SEQTNT', name: 'Safety Glasses – Tinted Lens (Sequel)', desc: 'OSHA approved wraparound tinted safety glasses. Rubber nose and ear pieces. $4.99/pair.', price: '$4.99', boxQty: '12 dozen/box', boxPrice: '$574.56', specs: ['Tinted Lens','OSHA Approved','Wraparound'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'IEARPLUGS', name: 'Military Grade Earplugs – 29dB (Without Cord)', desc: 'Military grade, 29 dB noise reduction. Comfortable, don\'t fall out. 200/box. Normal $50, our price $39.90.', price: '$39.90/box', boxQty: '12 boxes/sleeve', boxPrice: '$478.80', specs: ['29 dB NRR','No Cord','200/box'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'PLUG', name: 'Military Grade Earplugs – 29dB (Corded)', desc: 'Military grade 29 dB corded earplugs. 100/box. Custom fit for any ear canal.', price: '$39.90/box', boxQty: '12 boxes/sleeve', boxPrice: '$478.80', specs: ['29 dB NRR','Corded','100/box'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'NS0--UNIV', name: 'N95 Dust Masks Without Valve (Box of 20)', desc: 'Cordova brand. NIOSH approved. Two latex-free straps, adjustable aluminum nose piece. Half price vs 3M ($49–$66). Our price: $33/box of 20 ($1.65 each).', price: '$33.00/box', boxQty: '10 boxes/case', boxPrice: '$330 case', specs: ['N95 NIOSH','No Valve','20/box','Cordova'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'FAK25M', name: 'Metal Cased First Aid Kit – 183 Piece', desc: 'DURABLE SOLID INDESTRUCTIBLE metal case. 183 pieces, everything you need. Won\'t bust open in gang box. Fits under truck seat. Z-Medical sells same for $100 — our price $49.99.', price: '$49.99', boxQty: '10/box', boxPrice: '$499', specs: ['183 Piece','Metal Case','Custom Logo Available'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: '68300100', name: 'Cordova Disposable Coveralls – Without Hood', desc: '35g ultra-light polypropylene. Heat sealed zipper front. Breathable. Supply house $6+ per suit, our price under $3/suit. 25/box.', price: '$73.00/box', boxQty: '12 boxes/case', boxPrice: '$876/case', specs: ['25/box','No Hood','35g Polypropylene'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'BBPKIT', name: 'Cordova Disposable Coveralls – With Hood', desc: 'With hood and boots. Ultra-light polypropylene. For lead/asbestos abatement and hazmat cleanup.', price: '$73.00/box', boxQty: '12 boxes/case', boxPrice: '$876/case', specs: ['25/box','With Hood','Hazmat'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: '4083-L', name: 'Cordova Nitrile Gloves Black (Large)', desc: 'Nitri-Cor Eclipse. Industrial-grade black nitrile powder-free. FDA accepted for food contact.', price: 'Call', boxQty: '50/box', boxPrice: 'Call', specs: ['Nitrile','Powder-Free','Black'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'RWG558', name: 'Radians Axis Series Cut-Resistant Glove (Hi-Viz)', desc: '13-gauge HPPE hi-viz green shell with fiberglass and stainless steel. Black PU coated palm for grip. EN 388 tested. Load weight 4230g.', price: 'Call', boxQty: 'Per pair', boxPrice: 'Call', specs: ['Cut Resistant','Hi-Viz Green','EN 388','HPPE'], url: 'https://callfortools.com' },
+  { cat: 'safety', sku: 'RWG530', name: 'Radians Work Gloves – General Industrial', desc: 'For general industrial, construction, and material handling. Multiple sizes.', price: 'Call', boxQty: 'Per pair', boxPrice: 'Call', specs: ['General Purpose','Multiple Sizes'], url: 'https://callfortools.com' },
+  // TAPE & MARKING
+  { cat: 'tape', sku: 'RUFFDUCT', name: 'RuffDuct Premium Duct Tape – 2" x 60ft', desc: 'Cloth backed, rubber based adhesive. Water and abrasion resistant. Supply house: $13. Our price: $9.90/roll.', price: '$9.90/roll', boxQty: '24 rolls/box', boxPrice: '$237.60 box', specs: ['2" Wide','60 ft','Cloth Backed'], url: 'https://callfortools.com' },
+  { cat: 'tape', sku: 'TAPE25', name: 'Teflon Tape 1/2" (520ft Roll)', desc: 'Standard 520 ft roll. American made. Plumbing supply: $15 per log of 10. Our price: $11.90 per log.', price: '$11.90/log of 10', boxQty: '120 rolls (12 logs)/box', boxPrice: '$142.80 box', specs: ['1/2" Wide','520 ft','American Made'], url: 'https://callfortools.com' },
+  { cat: 'tape', sku: 'CAUTIONY', name: 'Caution Tape – Yellow (1000 ft)', desc: 'High strength, non-toxic, 1.5 mil thickness. 1000 ft rolls. Supply house $19, our price $14.49. Available in Yellow Caution and Red Danger.', price: '$14.49/roll', boxQty: '48 rolls/sleeve', boxPrice: '$695.52', specs: ['1000 ft','1.5 mil','Yellow or Red'], url: 'https://callfortools.com' },
+  { cat: 'tape', sku: 'RED61000ND', name: 'Underground Marking Tape – Detectable (1000 ft)', desc: 'For buried electrical lines. Clear message "Electric Line Buried Below". Detectable type. Normal $160, our price $130.', price: '$130.00/roll', boxQty: '5 rolls/box', boxPrice: '$650 box', specs: ['1000 ft','Detectable','Electric Line'], url: 'https://callfortools.com' },
+  { cat: 'tape', sku: 'MPSHL', name: 'Upside Down Marking Paint – 17oz', desc: 'All name brands on closeout. High visibility, clog-free spray tip, fast drying. Colors: Blue, White, Green, Orange, Yellow, Red, Pink. Normal $10, our price $7.99.', price: '$7.99/can', boxQty: '48/box', boxPrice: '$383.52 box', specs: ['17 oz','Fast Dry','Multiple Colors'], url: 'https://callfortools.com' },
+  { cat: 'tape', sku: 'SH-30102', name: 'Sharpie Chisel Tip – Black', desc: 'Standard black chisel tip. Supply house $4, our price $1.99. Since freight is already going your way, throw a box in!', price: '$1.99', boxQty: '48/box', boxPrice: '$95.52', specs: ['Chisel Tip','Black','48/box'], url: 'https://callfortools.com' },
+  // OTHER
+  { cat: 'other', sku: 'ROLLER4', name: 'Roller Covers 4" – Heavy Duty (For Roofing)', desc: 'Lacquer and tape tested. Synthetic wool, reinforced core for roofing contractors. Normal $3, our price $1.99 each.', price: '$1.99 each', boxQty: '144/box', boxPrice: '$286.56', specs: ['4" Width','Synthetic Wool','Roofing Grade'], url: 'https://callfortools.com' },
+  { cat: 'other', sku: 'ROLLER9', name: 'Roller Covers 9" – Heavy Duty (For Roofing)', desc: 'Heavy duty 9 inch. Lacquer tested, tape tested. Synthetic wool, reinforced core.', price: '$1.99 each', boxQty: '144/box', boxPrice: '$286.56', specs: ['9" Width','Synthetic Wool','Roofing Grade'], url: 'https://callfortools.com' },
+  { cat: 'other', sku: 'SWCC1', name: 'Extension Cord Lock (Safety)', desc: 'Prevents power cords from accidentally unplugging. Simple and effective. For construction sites.', price: '$4.99', boxQty: 'Call', boxPrice: 'Call', specs: ['Cord Lock','Safety'], url: 'https://callfortools.com' },
+  { cat: 'other', sku: 'EXTCORD50', name: 'Prime Bulldog Tough 50ft Extension Cord 14 AWG', desc: 'PRIMELIGHT neon lamp embedded in female connector shows when power is on. Triple wired, nickel-coated brass blades — won\'t corrode. Heavy duty.', price: '$59.99', boxQty: '10/pack', boxPrice: '$599.90', specs: ['50ft','14 AWG','PRIMELIGHT Indicator'], url: 'https://callfortools.com' },
+  { cat: 'other', sku: 'EXTCORD100', name: 'Prime Bulldog Tough 100ft Extension Cord 14 AWG', desc: 'PRIMELIGHT neon indicator. Triple wired, nickel-coated brass blades. For heavy duty applications.', price: '$89.90', boxQty: '10/pack', boxPrice: '$899', specs: ['100ft','14 AWG','PRIMELIGHT Indicator'], url: 'https://callfortools.com' },
+];
+
+// Pitches
+const pitches = [
+  {
+    icon: '🪚', title: 'Reciprocating Blades – Wild/Bosch',
+    steps: [
+      { label: 'HOOK', text: 'Hey [Buyer Name], this is _____ with <strong>MK Morse, Bosch, Lenox, Diablo and High Yield Industrial</strong>. Hope you\'re doing well.\n\nI\'m running a promotion to GIVE YOU a new Bosch 12 amp Reciprocating Saw FOR FREE! But I must ask you a question...' },
+      { label: 'QUALIFY', text: 'When you guys are out in the field using a Reciprocating saw, do they cut more <strong>wood or metal</strong>? (Pick a brand based on response)' },
+      { label: 'VALUE', text: 'These blades feature <strong>8% Cobalt & matrix high spring steel</strong>. They are "Wild Blades" specifically made for us by Bosch (25-year partnership).' },
+      { label: 'THE DEAL', text: 'Normally <strong>$5.99</strong> — I\'ve got them for only <strong>$4.99</strong>. Work with me today: freight paid, 30-day account, and that FREE Bosch Reciprocating with just <strong>1 box (200 blades = $998)</strong>.' },
+    ],
+    price: '$4.99/blade', box: '1 Box 200 = $998', gift: '🎁 FREE Bosch 12 Amp Reciprocating Saw w/ 1 box', sold: 'Multiples of 25'
+  },
+  {
+    icon: '🪚', title: 'Demo Reciprocating Blades (Wild/Diablo)',
+    steps: [
+      { label: 'VALUE', text: 'Our Wild/Diablo Demo Blades deliver <strong>precision-ground teeth and thick blades</strong> for high performance in wood and metal. They are 1 inch tall and thicker than standard blades. Just one question — what do you cut more, wood or metal?' },
+      { label: 'QUALIFY', text: 'These blades are <strong>extra thick kerf</strong> for maximum control, less vibration, and straighter cuts. Exaggerated tip for plunge cuts and reinforced tooth design for nail-embedded wood.' },
+      { label: 'THE DEAL', text: 'Normally $67 per blade! I have them today, freight paid on a 30-day account for only <strong>$4.99 a blade</strong>.\n\nGrab a box and I\'m going to throw in a Dewalt 20 Volt Impact Drill or Bosch 12 amp Reciprocating FOR FREE with just ONE BOX.' },
+    ],
+    price: '$4.99/blade', box: '200 in a box = $998', gift: '🎁 FREE Dewalt 20V or Bosch 12 Amp Recip Saw w/ 1 box', sold: 'Multiples of 25'
+  },
+  {
+    icon: '⚙️', title: 'Portable Bandsaw Blades (MK Morse)',
+    steps: [
+      { label: 'INTRO', text: 'Another item I have a great price on are my USA Made MK Morse bandsaw blades.' },
+      { label: 'VALUE', text: 'Our <strong>Bimetal blades have the Matrix II cutting edge</strong> with shock resistant teeth — great for machining metals. Cut fast and last a long time with reduced breakage and high resistance to heat and wear.' },
+      { label: 'THE DEAL', text: 'I have them for only <strong>$12.99 each</strong>. Available in 8/11, 14, 14/18, 18, and 24 TPI.\n\n[Buyer Name], work with me on a full box and I\'ll give you a <strong>Bosch 4½" Grinder for FREE!</strong>' },
+    ],
+    price: '$12.99/blade', box: '100 in a box = $1,299 | 50 blades = $649.50', gift: '🎁 FREE Bosch 4½" Grinder w/ full box', sold: 'Multiples of 5'
+  },
+  {
+    icon: '🔪', title: 'Hacksaw Blades (Steel Edge)',
+    steps: [
+      { label: 'QUALIFY', text: 'When you use hacksaws, are you usually using a <strong>14, 18, 24, or 32 TPI</strong> blade?' },
+      { label: 'VALUE', text: 'My Steel Edge blades are <strong>Laser Welded into flexible spring steel</strong> reinforced back so they last longer and cut through stainless flawlessly.' },
+      { label: 'THE DEAL', text: 'Premium cobalt blades usually go for $3.50 — I have them for <strong>$1.99 a blade</strong>. Freight covered, 30-day billing when you work with me on just ONE BOX of these blades.\n\nJust 400 in a box!' },
+    ],
+    price: '$1.99/blade', box: '400 in a box = $796', sold: 'Multiples of 10'
+  },
+  {
+    icon: '⭕', title: '4-1/2" Cutting/Grinding Discs (Edmar)',
+    steps: [
+      { label: 'QUALIFY', text: 'When you guys are using ABRASIVE WHEELS for cutting metal, you use the thin 4-1/2\'s that go on a grinder, don\'t you?' },
+      { label: 'VALUE', text: '<strong>American made by Edmar. 100% ABRASIVE with no fillers</strong>. Most wheels either cut fast OR last long — mine do BOTH. Normally $4–5 each.' },
+      { label: 'THE DEAL', text: 'I\'ve got them today for only <strong>$2.99</strong>. I\'m gonna cover the shipping, put you on an open 30-day account & GIVE YOU a BRAND NEW Bosch Grinder for FREE with just 1 box!' },
+    ],
+    price: '$2.99/disc', box: '200 in a box = $598', gift: '🎁 FREE Bosch Grinder w/ 1 box', sold: 'Multiples of 5'
+  },
+  {
+    icon: '💿', title: 'Flap Discs (Industrial Zirconia)',
+    steps: [
+      { label: 'QUALIFY', text: 'You guys use flap discs for heavy stock and weld cleanup, right? I carry the Industrial Zirconia Discs.' },
+      { label: 'VALUE', text: '<strong>Outperform Resin Fiber Discs</strong> due to the overlay of bonded abrasive material that wears away exposing new grit. Zirconia Grit keeps a cooler temperature for longer-lasting quick stock removal. What are you using more — 40, 60, or 80 grit?' },
+      { label: 'THE DEAL', text: 'Premium Zirconia ones are $12 in the store. I have them for <strong>$7.99</strong>. At that price, I\'ll pay shipping, bill you down the road, and send you <strong>2 Bosch angle grinders for FREE</strong> with just ONE BOX.' },
+    ],
+    price: '$7.99/disc', box: '200 in a box = $1,596 | Half box $799', gift: '🎁 2 FREE Bosch Angle Grinders w/ 1 box', sold: 'Multiples of 5'
+  },
+  {
+    icon: '🪛', title: 'Oscillating Blades (Bosch)',
+    steps: [
+      { label: 'HOOK', text: 'One of my newest items that my guys are grabbing are my <strong>Multipurpose Oscillating blades by Bosch</strong>.' },
+      { label: 'QUALIFY', text: '[Buyer Name], when you use oscillating blades, do you cut more <strong>wood or metal</strong>?' },
+      { label: 'VALUE', text: 'In the last 6 months these have been my biggest mover. These Bosch blades have <strong>8% Cobalt, get a TON OF LIFE, and they\'re Starlock</strong> — compatible with almost ALL oscillating tools.' },
+      { label: 'THE DEAL', text: 'Normally $16–17 each. I\'ve got them for <strong>$12.99</strong>. I\'ll cover shipping, put you on open 30-day billing, and GIVE YOU a BRAND NEW Oscillating Tool for FREE with just 1 BOX.' },
+    ],
+    price: '$12.99/blade', box: '50 in a box = $649.50', gift: '🎁 FREE Brand New Oscillating Tool w/ 1 box', sold: 'Multiples of 5'
+  },
+  {
+    icon: '🥇', title: 'Carbide Multi-Tool Blades — Objection Handler',
+    special: true,
+    steps: [
+      { label: 'MINDSET', text: 'When you get the buyer on the phone, just <strong>roll with it</strong>. Every objection — agree with them first and keep them on the phone.' },
+      { label: 'OPENER', text: '"My best customer told me the same thing. <strong>Can I make a suggestion?</strong>"' },
+      { label: 'THE PIVOT', text: 'Instead of the FREE grinder, let\'s do this:\n\n<strong>"I have an open box with just 12/24 blades left. I\'ll keep you at the same price and send you the 12 blades for $167.88 delivered."</strong>' },
+      { label: 'TRIAL CLOSE', text: '"When they get there, pull one out and give it to your best guy. Let him beat it up for a day or two. <strong>If he tells you they\'re awesome, cut me a check</strong> — but more importantly, when you need more, call me back."' },
+      { label: 'ASSUME THE SALE', text: '<strong>"Are you still located at [read their address]?"</strong> — We are assuming the sale.\n\n"Does UPS treat you good?"\n"What\'s a good email for tracking and the invoice?"\n\n<strong>Low risk for you — and if they perform, we earn the business."</strong>' },
+    ],
+    price: '$167.88', box: '12 blades delivered', gift: '🎯 Low-Risk Trial Close Pitch'
+  },
+  {
+    icon: '🔩', title: '29-Piece Drill Bit Kit (Black & Gold)',
+    steps: [
+      { label: 'OPEN', text: 'I have a 29 piece drill bit index kit that goes from <strong>1/16th to ½ inch, no skips</strong>.\n\n135 degree split point so it won\'t travel on you. High Pressure Vacuum Heat Treated for hardness. Comes in a nice metal Hoyt box. American Made.' },
+      { label: 'VALUE', text: '<strong>Snap-On sells them at $150 a kit.</strong> I have them freight paid in case lots at only <strong>$99.90 a kit delivered</strong>.' },
+      { label: 'THE DEAL', text: 'Grab a box and I\'ll send you a <strong>Bosch angle grinder for FREE</strong>.' },
+    ],
+    price: '$99.90/kit', box: '6 in a box = $599.40', gift: '🎁 FREE Bosch Grinder w/ 1 box'
+  },
+  {
+    icon: '🔌', title: 'Wire Nuts (Gardner Bender Ultras)',
+    steps: [
+      { label: 'QUALIFY', text: 'I know you twist some wire out there. What colors do you use more — <strong>Reds, Yellows, or Tan</strong>?' },
+      { label: 'VALUE', text: 'These are Gardner Bender\'s new <strong>Ultras — 600 Volts, UL Listed, finger friendly</strong>. They have longer springs than your Ideal or 3M wirenuts for the widest wire range.' },
+      { label: 'RED DEAL', text: 'Supply house 9–10¢ each. My price: <strong>8¢ each ($39.99/bag)</strong>. Grab 2 boxes and I\'ll give you a Bosch 18V Lithium Ion Drill for FREE.' },
+      { label: 'YELLOW DEAL', text: 'Supply house 7–8¢ each. My price: <strong>less than 6½¢ each ($34.99/bag)</strong>. 2 boxes + FREE Bosch 18V Drill.' },
+      { label: 'TAN DEAL', text: 'Supply house 8–9¢ each. My price: <strong>less than 9¢ each ($44.99/bag)</strong>. 2 boxes + FREE Bosch 18V Drill.' },
+    ],
+    price: 'Red $39.99 | Yellow $34.99 | Tan $44.99', box: '20 bags/box', gift: '🎁 FREE Bosch 18V Drill w/ 2 boxes', sold: 'Per bag of 50'
+  },
+  {
+    icon: '🪢', title: 'Cable Ties (USA Made)',
+    steps: [
+      { label: 'QUALIFY', text: 'I know you guys work in the field with cable ties. What do they use more — <strong>7, 11, or 14 inch?</strong> And do they use white natural or black UV?' },
+      { label: 'VALUE', text: '<strong>USA made, UL listed, finger friendly</strong>. Packs of 100.' },
+      { label: 'THE DEAL', text: 'Supply house ____ per 1000. I\'ve got them TODAY for ____. Work with me today and I will pay shipping, put you on net terms, and GIVE YOU a <strong>Bosch 18V Drill for FREE</strong> with just ONE BOX.' },
+    ],
+    price: '7": $49.90 | 11": $79.90 | 14": $89.90', box: '10 bags/box', gift: '🎁 FREE Bosch 18V Drill w/ 1 box'
+  },
+  {
+    icon: '🦺', title: 'Safety Vests (Class 2)',
+    steps: [
+      { label: 'OPEN', text: 'I got your ANSI approved Class 2 safety vests in <strong>sizes M through 5X</strong>. Lime green with 3M Silver Stripes, with <strong>zippers not velcro</strong>, and they have pockets.' },
+      { label: 'VALUE', text: 'You would see this quality vest in the supply house at $25.' },
+      { label: 'THE DEAL', text: 'I\'ve got them in case lots at only <strong>$11.49 a vest</strong>. At that price I\'ll mix up the sizes for you — just work with me on one box.' },
+    ],
+    price: '$11.49/vest', box: '24/box = $275.76 | 12 half box = $137.88', gift: '✏️ Custom Logo Available'
+  },
+  {
+    icon: '🥽', title: 'Safety Glasses',
+    steps: [
+      { label: 'OPEN', text: 'I know safety is one of your main concerns.\n\nI have your <strong>OSHA Approved safety glasses</strong>. They look like Oakley\'s wraparounds, rubber over the nose and ears so they won\'t fall off your head when you bend over.' },
+      { label: 'VALUE', text: 'They\'re nice looking — <strong>not your birth control glasses.</strong>' },
+      { label: 'THE DEAL', text: 'Home Depot has them at $15. I have them <strong>freight paid on 30-day billing at only $4.99 a pair</strong>. How many guys you have running out there?' },
+    ],
+    price: '$4.99/pair', box: '12 dozen/box = $574.56', gift: '✏️ Custom Logo Available', sold: 'Multiples of 12'
+  },
+  {
+    icon: '🩺', title: 'Metal Cased First Aid Kits',
+    steps: [
+      { label: 'OPEN', text: '[Buyer Name], one other thing I want to mention just because of the price. I\'m going to ask you about it briefly then let you go, fair enough?' },
+      { label: 'VALUE', text: 'I have in my possession <strong>DURABLE, SOLID, INDESTRUCTIBLE METAL CASED First Aid Kits</strong>. 183 Pieces — everything you\'d ever need. They won\'t bust open in the gang box like plastic ones. Fit PERFECTLY under the seat of the trucks.' },
+      { label: 'THE DEAL', text: '<strong>Z-Medical moves these EXACT kits for $100.</strong> I\'ve got them for only <strong>$49.99</strong> — all you have to do is work with me on ONE BOX of these kits.' },
+    ],
+    price: '$49.99/kit', box: '10/box = $499', gift: '✏️ Custom Logo Available'
+  },
+];
+
+// Objections data
+const objections = [
+  { trigger: '"I Buy Local"', responses: ['Most of the people I NOW deal with told me the same thing. Your local guy doesn\'t have to do anything to get your business — I need to get you better quality, better service, a better price, and free tools.', 'We can agree that\'s a good price, right? And your local guy doesn\'t give you [tool], right?', 'Let\'s do this. I\'ll cut that box in half — I got a guy that just bought half a box, you grab the other half and I\'ll still give you that tool. Just do me one small business favor.'] },
+  { trigger: '"Send Me a Sample"', responses: ['I\'ll tell you what I\'ll do — better than that. I\'ll pay Fed Ex to ship you the box WITH the free [Tool]. When they get there, pull 5 blades out and run them.', 'Once you see I shot you straight on the quality and price, cut me a check for $_______ and remember me when you need more products, fair enough?'] },
+  { trigger: '"What if I Hate Them?"', responses: ['In the unlikely event they do not work, call me and I\'ll take care of it, of course.', 'But on the other hand, once you\'re 100% satisfied with the quality and price, then cut me a check and do me one business favor in return. Okay?'] },
+  { trigger: '"The Price is Too High"', responses: ['Compared to what? We\'re apparently not talking apples and oranges!', 'You know yourself that you get what you pay for!', 'You know the difference between "price" and "cost" don\'t you?', 'If these last two or three times longer than the ones you\'re using now, then you\'re saving money, right?', 'You\'re interested in getting the best value for your money, right?', 'Do you ever buy anything solely based on price?', 'How much did you think these would cost?'] },
+  { trigger: '"I Have Enough of Those"', responses: ['Well, they grow those little legs and walk off on you from time to time, right?', 'That\'s something you\'re going to have to pick up down the road anyway, right?', 'That\'s why I\'m only talking half a case!'] },
+  { trigger: '"Call Me Back / Check Stock"', responses: ['Why\'s that?', 'I\'ll hang on while you check.', 'Look, I\'m almost out of these — when they\'re gone, so is the price.', 'If you\'re not going to take these today at this price, then you\'re not going to take them at a higher price later, right?'] },
+  { trigger: '"What\'s Your Phone Number?"', responses: ['My name and toll-free number will be right on the packing slip on the outside of the box. Where do you want UPS to drop these off?', 'You\'re going to call me back? Oh come on [Name] — I can\'t hold my breath that long!'] },
+  { trigger: '"I Need to Talk to My Partner"', responses: ['Why\'s that?', 'I\'ve been dealing with partnerships for years — you wouldn\'t be partners if you didn\'t trust each other\'s judgment, right?', 'Come on [Name] — we\'re not talking a new truck, we\'re talking $_____.'] },
+  { trigger: '"I Still Have a Box From Last Time!"', responses: ['The reason you got so many last time is that you got a great price, right?', 'Okay for now — I\'ll just run you out a half a box and for helping me out, I\'ll lock and freeze you at this price for one more buy back down the road.'] },
+  { trigger: 'Objections in the Beginning', responses: ['I understand what you\'re saying [Name] — the fact is I have just one thing to put by you! If you like it great, if not I\'ll be on my way, FAIR ENOUGH?', 'I understand what you\'re saying [Name] — the fact is a lot of my best customers once told me the same thing! I have just one thing to put by you. If you like it, great, if not I\'ll be on my way. FAIR ENOUGH?'] },
+];
+
+// Trades data
+const trades = [
+  { icon: '⚡', name: 'Electrical', items: 'Recip Blades, Wire Nuts, Cable Ties, Velcro, Anchor Kits, Electric Tape, Drop-In Anchors, First Aid Kits, Gloves, Wire Marking Books, Sharpies' },
+  { icon: '🚿', name: 'Plumbing', items: 'Recip Blades, Hacksaw Blades, Portaband Blades, Self Feed Bits, Holesaws, Cut-Off Wheels, Core Bits, Oscillating Blades, First Aid Kits, Skid Resistant Booties, Gloves, Safety Glasses, Teflon Tape' },
+  { icon: '🏗️', name: 'Framing / Carpentry', items: 'Recip Blades, Skilsaw Blades, Jigsaw Blades, Miter Blades, Jobber Bits, Spade Bits, SDS Bits, Duct Tape, Hardhats, First Aid Kits, Safety Glasses, Caution Tape, Ear Plugs, Dust Masks' },
+  { icon: '🌡️', name: 'HVAC / Mechanical', items: 'Recip Blades, Cutting/Grind Wheels, Jobber Bits, Holesaws, Core Bits, Nut Drivers, Anchor Kits, Electric Tape, Small Blue/Orange Wire Nuts, Safety Glasses, First Aid Kits, Duct Tape, Cable Ties, Extension Cords' },
+  { icon: '🏠', name: 'Remodeling', items: 'Recip Blades, Skilsaw Blades, Diamond Blades, Oscillating Blades, SDS Bits, Holesaws, Spade Bits, Sharpies, Safety Glasses, First Aid Kits, Hardhats, Duct Tape, Ear Plugs, Dust Masks, Gloves, Rubber Straps' },
+  { icon: '📡', name: 'Cabling / Telecom', items: 'Cable Ties, Auger Bits, Holesaws, Step Bits, Jobber Bits, Core Bits, Anchor Kits, Velcro, Screw Mount Ties, Terminals, First Aid Kits, Safety Vests, Safety Glasses, Dymo Refill Tape, Wire Marking Books, Underground Marking Tape' },
+  { icon: '🏚️', name: 'Demolition', items: 'Recip Blades, Diamond Blades, Oscillating Blades, Cut-Off Wheels, SDS Bits, Straight Shank Bits, Safety Glasses, First Aid Kits, Hardhats, Safety Vests, Sharpies, Dust Masks, Caution Tape' },
+  { icon: '🔥', name: 'Fire Protection / Piping', items: 'Portaband Blades, Recip Blades, Cut/Grinding Wheels, Cut-Off Wheels, SDS Bits, Holesaws, Drop-In Anchors, Core Bits, Cable Ties, First Aid Kits, Safety Glasses, Gloves, Safety Vests, Duct Tape' },
+  { icon: '🧱', name: 'Concrete', items: 'Diamond Blades, Cut-off Wheels, SDS Bits, Core Bits, Caution Tape, Concrete Screw Anchors, Safety Glasses, Gloves, Hardhats, First Aid Kits, Dust Masks, Sharpies' },
+  { icon: '🏛️', name: 'Roofing', items: 'Recip Blades, Skilsaw Blades, Miter Blades, Diamond Blades, SDS Bits, Cut-Off Wheels, Holesaws, Duct Tape, Rubber Straps, Extension Cords, Safety Glasses, First Aid Kits, Hardhats, Caution Tape, Earplugs, Dust Masks, Gloves, Chip Brushes, Roller Covers, Zamac Nail-Ins' },
+  { icon: '🔲', name: 'Floor & Tile', items: 'Diamond Blades, Oscillating Blades, Skilsaw Blades, Recip Blades, Core Bits, Extension Cords, Safety Glasses, Gloves, First Aid Kits, Duct Tape, Sharpies' },
+  { icon: '🚧', name: 'Excavation / Site', items: 'Diamond Blades, First Aid Kits, Caution Tape, Hardhats, Dust Masks, Safety Vests, Safety Glasses, Gloves, Marking Paint, Sharpies, Disposable Coveralls' },
+  { icon: '🪵', name: 'Drywall', items: 'Recip Blades, Cut Off Wheels, Oscillating Blades, Extension Cords, Utility Blades, Safety Glasses, Gloves, First Aid Kits, Dust Masks, Sharpies' },
+  { icon: '🌿', name: 'Landscaping', items: 'Recip Blades, Diamond Blades, Cut Off Wheels, Roller Covers, Caution Tape, Marking Paint, Chip Brushes, Safety Glasses, Gloves, Hardhats, First Aid Kits, Dust Masks, Ear Plugs, Safety Vests' },
+  { icon: '🏚️', name: 'Lead / Asbestos', items: 'Recip Blades, Oscillating Blades, Jobber Bits, SDS Bits, Chisel Bits, Roller Covers, Caution Tape, Safety Glasses, Disposable Body Suits, Gloves, Hardhats, First Aid Kits, Dust Masks, Disposable Gloves' },
+  { icon: '🔩', name: 'Fence', items: 'Cutting Wheels, Recip Blades, SDS Bits, Portaband Blades, Anchor Kits, Flap Discs, Core Bits, Safety Glasses, First Aid Kits, Safety Vests, Gloves, Earplugs, Sharpies, Rubber Straps' },
+];
+
+// ==================== RENDER ====================
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card" data-cat="${p.cat}">
+      <div class="cat-tag">${p.cat.toUpperCase()}</div>
+      ${p.gift ? `<div class="gift-badge">🎁 ${p.gift}</div>` : ''}
+      <h3>${p.name}</h3>
+      <a class="sku-link" href="${p.url}" target="_blank">${p.sku}</a>
+      ${p.specs ? `<div class="specs">${p.specs.map(s=>`<span class="spec-tag">${s}</span>`).join('')}</div>` : ''}
+      <div class="desc">${p.desc}</div>
+      <div class="price-row">
+        <div>
+          <div class="price">${p.price}</div>
+          <div class="price-label">per unit</div>
+        </div>
+        <div class="box-price">
+          <strong>${p.boxPrice}</strong><br>
+          <span>${p.boxQty}</span>
+          ${p.sold ? `<br><small>${p.sold}</small>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPitches() {
+  const grid = document.getElementById('pitchGrid');
+  grid.innerHTML = pitches.map(p => `
+    <div class="pitch-card${p.special ? ' carbide-pitch' : ''}">
+      <div class="pitch-header">
+        <div class="pitch-icon">${p.icon}</div>
+        <h3>${p.title}</h3>
+      </div>
+      <div class="pitch-body">
+        ${p.steps.map(s => `
+          <div class="pitch-step">
+            <div class="step-num" style="font-size:11px;letter-spacing:0.5px;min-width:52px">${s.label}</div>
+            <div class="step-content">${s.text.replace(/\n/g,'<br>')}</div>
+          </div>
+        `).join('')}
+        ${p.price ? `
+          <div class="pitch-price-callout">
+            <div class="big-price">${p.price.split('/')[0]}</div>
+            <div class="price-details">
+              <strong>${p.box}</strong><br>
+              ${p.gift ? p.gift : ''}
+              ${p.sold ? `<br>Sold in: ${p.sold}` : ''}
+            </div>
+          </div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderObjections() {
+  const grid = document.getElementById('objectionGrid');
+  grid.innerHTML = objections.map(o => `
+    <div class="objection-card">
+      <div class="obj-trigger">⚡ ${o.trigger}</div>
+      <div class="obj-response">
+        ${o.responses.map(r => `<div class="bullet">${r}</div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTrades() {
+  const grid = document.getElementById('tradeGrid');
+  grid.innerHTML = trades.map(t => `
+    <div class="trade-card">
+      <div class="t-icon">${t.icon}</div>
+      <div class="t-name">${t.name}</div>
+      <div class="t-items">${t.items}</div>
+    </div>
+  `).join('');
+}
+
+// ==================== NAV ====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const navBtns = document.querySelectorAll('nav button');
+  navBtns.forEach(b => { if(b.getAttribute('onclick').includes(`'${id}'`)) b.classList.add('active'); });
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+
+function showChecklist() {
+  showSection('dashboard');
+  setTimeout(() => {
+    document.querySelector('.checklist').scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+
+// ==================== SEARCH ====================
+function searchProducts(query) {
+  const results = document.getElementById('searchResults');
+  if (!query || query.length < 2) { results.classList.remove('show'); return; }
+  const q = query.toLowerCase();
+  const matches = products.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.sku.toLowerCase().includes(q) ||
+    p.cat.toLowerCase().includes(q) ||
+    p.desc.toLowerCase().includes(q)
+  ).slice(0, 8);
+  if (!matches.length) { results.innerHTML = '<p style="color:var(--hyi-muted);font-size:13px;padding:8px;">No results found</p>'; results.classList.add('show'); return; }
+  results.innerHTML = matches.map(p => `
+    <div class="sr-item" onclick="jumpToProduct('${p.cat}')">
+      <div class="sr-name">${p.name}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:2px">
+        <span class="sr-sku">${p.sku}</span>
+        <span class="sr-price">${p.price}</span>
+      </div>
+    </div>
+  `).join('');
+  results.classList.add('show');
+}
+
+function jumpToProduct(cat) {
+  showSection('products');
+  document.getElementById('searchResults').classList.remove('show');
+  document.getElementById('searchInput').value = '';
+  const btn = [...document.querySelectorAll('.filter-btn')].find(b => b.getAttribute('onclick')?.includes(`'${cat}'`));
+  if (btn) filterCat(cat, btn);
+}
+
+function hideSearchResults() {
+  setTimeout(() => document.getElementById('searchResults').classList.remove('show'), 200);
+}
+
+// ==================== INIT ====================
+renderProducts();
+renderPitches();
+renderObjections();
+renderTrades();
+</script>
+</body>
+</html>

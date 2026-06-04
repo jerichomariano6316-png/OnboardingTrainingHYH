@@ -830,7 +830,7 @@ main {
   </div>
   <div class="checklist">
     <h3>Before You Hang Up</h3>
-    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Does Federal Express do a good job for you?</div></div>
+    <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Does UPS do a good job for you?</div></div>
     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Double check address (Make sure same for billing and shipping)</div></div>
     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Confirm last name of buyer</div></div>
     <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Name of company is correct</div></div>
@@ -976,7 +976,7 @@ Online Catalog: callfortools.com<br>
       <div class="pitch-header"><div class="pitch-icon">✂️</div><h3>Cut &amp; Close — Universal</h3></div>
       <div class="pitch-body">
         <div class="pitch-quote">"[Name] I completely understand. How about this — I'll make this real easy."</div>
-        <div class="pitch-quote">"Are you still out there at [address]? Does Fed Ex do you a good job?"</div>
+        <div class="pitch-quote">"Are you still out there at [address]? Does UPS do you a good job?"</div>
         <div class="pitch-quote">"Forget a whole box — I'm going to mix you up a small box with [item A] and [item B]. I'll still give you the case lot price AND give you [tool] for FREE."</div>
         <div class="pitch-quote">"When you see I treat you fair and do a great job, just come back to me in the future for repeat business. Fair enough? OK, perfect — give me 5 days and I'll get them to you. Just don't beat me up so much next time!"</div>
       </div>
@@ -1016,8 +1016,7 @@ Online Catalog: callfortools.com<br>
     <div class="policy-card">
       <h3>Returns &amp; Collections</h3>
       <ul>
-        <li><strong>Full Return:</strong> Hit = original commission + ½ invoiced freight</li>
-        <li><strong>Call Tag:</strong> Same as full return + actual call tag cost</li>
+        <li><strong>Full Return:</strong> Hit = original commission + invoiced freight one way <li><strong>Call Tag:</strong> Same as full return + actual call tag cost</li>
         <li><strong>Partial Return:</strong> Original commission minus new commission on kept items</li>
         <li><strong>Collections:</strong> Hit after 120 days — full commission + ½ freight</li>
       </ul>
@@ -1031,7 +1030,7 @@ Online Catalog: callfortools.com<br>
         <li>Must be a paid client in good standing</li>
       </ul>
       <h3 style="margin-top:16px;">Specials &amp; Overs</h3>
-      <p><strong>Extra 5% on these items when sold at book or above (Paids Only):</strong><br>
+      <p><br>
       All First Aid Kits, Safety Glasses (MIRTNT/MIRCLR/SEQTNT/SEQCLR), All Gloves (except CAPALM), Safety Vests AC11LY (M–XXL)</p>
       <div class="highlight">
         Orders up to $750 → Use $100 in Overs<br>
@@ -1293,9 +1292,9 @@ const pitches = [
       { label: 'HOOK', text: 'One of my newest items that my guys are grabbing are my <strong>Multipurpose Oscillating blades by Bosch</strong>.' },
       { label: 'QUALIFY', text: '[Buyer Name], when you use oscillating blades, do you cut more <strong>wood or metal</strong>?' },
       { label: 'VALUE', text: 'In the last 6 months these have been my biggest mover. These Bosch blades have <strong>8% Cobalt, get a TON OF LIFE, and they\'re Starlock</strong> — compatible with almost ALL oscillating tools.' },
-      { label: 'THE DEAL', text: 'Normally $16–17 each. I\'ve got them for <strong>$12.99</strong>. I\'ll cover shipping, put you on open 30-day billing, and GIVE YOU a BRAND NEW Oscillating Tool for FREE with just 1 BOX.' },
+      { label: 'THE DEAL', text: 'Normally $16–17 each. I\'ve got them for <strong>$16.99</strong>. I\'ll cover shipping, put you on open 30-day billing, and GIVE YOU a BRAND NEW Oscillating Tool for FREE with just 1 BOX.' },
     ],
-    price: '$12.99/blade', box: '50 in a box = $649.50', gift: '🎁 FREE Brand New Oscillating Tool w/ 1 box', sold: 'Multiples of 5'
+    price: '$16.99/blade', box: '50 in a box = $649.50', gift: '🎁 FREE Brand New Oscillating Tool w/ 1 box', sold: 'Multiples of 5'
   },
   {
     icon: '🥇', title: 'Carbide Multi-Tool Blades — Objection Handler',
@@ -1316,7 +1315,7 @@ const pitches = [
       { label: 'VALUE', text: '<strong>Snap-On sells them at $150 a kit.</strong> I have them freight paid in case lots at only <strong>$99.90 a kit delivered</strong>.' },
       { label: 'THE DEAL', text: 'Grab a box and I\'ll send you a <strong>Bosch angle grinder for FREE</strong>.' },
     ],
-    price: '$99.90/kit', box: '6 in a box = $599.40', gift: '🎁 FREE Bosch Grinder w/ 1 box'
+    price: '$199/kit', box: '6 in a box = $599', gift: '🎁 FREE Bosch Grinder w/ 1 box'
   },
   {
     icon: '🔌', title: 'Wire Nuts (Gardner Bender Ultras)',
@@ -1370,7 +1369,7 @@ const pitches = [
 // Objections data
 const objections = [
   { trigger: '"I Buy Local"', responses: ['Most of the people I NOW deal with told me the same thing. Your local guy doesn\'t have to do anything to get your business — I need to get you better quality, better service, a better price, and free tools.', 'We can agree that\'s a good price, right? And your local guy doesn\'t give you [tool], right?', 'Let\'s do this. I\'ll cut that box in half — I got a guy that just bought half a box, you grab the other half and I\'ll still give you that tool. Just do me one small business favor.'] },
-  { trigger: '"Send Me a Sample"', responses: ['I\'ll tell you what I\'ll do — better than that. I\'ll pay Fed Ex to ship you the box WITH the free [Tool]. When they get there, pull 5 blades out and run them.', 'Once you see I shot you straight on the quality and price, cut me a check for $_______ and remember me when you need more products, fair enough?'] },
+  { trigger: '"Send Me a Sample"', responses: ['I\'ll tell you what I\'ll do — better than that. I\'ll pay UPS to ship you the box WITH the free [Tool]. When they get there, pull 5 blades out and run them.', 'Once you see I shot you straight on the quality and price, cut me a check for $_______ and remember me when you need more products, fair enough?'] },
   { trigger: '"What if I Hate Them?"', responses: ['In the unlikely event they do not work, call me and I\'ll take care of it, of course.', 'But on the other hand, once you\'re 100% satisfied with the quality and price, then cut me a check and do me one business favor in return. Okay?'] },
   { trigger: '"The Price is Too High"', responses: ['Compared to what? We\'re apparently not talking apples and oranges!', 'You know yourself that you get what you pay for!', 'You know the difference between "price" and "cost" don\'t you?', 'If these last two or three times longer than the ones you\'re using now, then you\'re saving money, right?', 'You\'re interested in getting the best value for your money, right?', 'Do you ever buy anything solely based on price?', 'How much did you think these would cost?'] },
   { trigger: '"I Have Enough of Those"', responses: ['Well, they grow those little legs and walk off on you from time to time, right?', 'That\'s something you\'re going to have to pick up down the road anyway, right?', 'That\'s why I\'m only talking half a case!'] },
